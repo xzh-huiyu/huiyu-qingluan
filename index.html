@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>慧愈青峦 · 工况自适应施药方案辅助决策系统 V1.0</title>
+<style>
+  :root{
+    --green-900:#132a20;
+    --green-800:#1b3b2f;
+    --green-700:#245a45;
+    --green-600:#2e7d5b;
+    --green-500:#3d9e72;
+    --green-100:#e3efe8;
+    --green-50:#f2f8f4;
+    --amber:#b8860b;
+    --amber-bg:#fdf6e3;
+    --orange:#c0552b;
+    --orange-bg:#fdf0e8;
+    --red:#a32020;
+    --red-bg:#fbeaea;
+    --ink:#1f2a25;
+    --ink-soft:#5a6b62;
+    --line:#d8e2db;
+    --paper:#ffffff;
+    --bg:#f5f7f4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
+    background:var(--bg);color:var(--ink);
+    line-height:1.65;font-size:15px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px 64px;}
+
+  /* ---------- 顶栏 ---------- */
+  header{
+    background:linear-gradient(135deg,var(--green-800),var(--green-600));
+    color:#fff;padding:26px 16px 22px;margin-bottom:22px;
+    border-bottom:4px solid var(--green-500);
+  }
+  .header-inner{max-width:920px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:1px;}
+  .leaf{
+    width:26px;height:26px;flex:0 0 26px;
+    background:#8fd4a8;border-radius:50% 0 50% 50%;
+    transform:rotate(-45deg);
+  }
+  .subtitle{font-size:13px;opacity:.85;margin-top:6px;letter-spacing:.5px;}
+  .ver{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid rgba(255,255,255,.45);border-radius:10px;margin-left:8px;vertical-align:middle;}
+
+  /* ---------- 卡片 ---------- */
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:20px 22px;margin-bottom:18px;
+    box-shadow:0 1px 3px rgba(27,59,47,.05);
+  }
+  .card-title{
+    font-size:15px;font-weight:700;color:var(--green-800);
+    padding-left:11px;border-left:4px solid var(--green-500);
+    margin-bottom:16px;letter-spacing:.5px;
+  }
+  .hint{font-size:12.5px;color:var(--ink-soft);margin-top:-8px;margin-bottom:14px;}
+
+  /* ---------- 表单 ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 18px;}
+  .field label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:5px;}
+  .field label .req{color:var(--red);margin-left:2px;}
+  input[type=text],input[type=number],input[type=date],select{
+    width:100%;padding:9px 11px;font-size:14.5px;font-family:inherit;
+    border:1px solid var(--line);border-radius:7px;background:#fcfdfc;color:var(--ink);
+    transition:border-color .15s,box-shadow .15s;
+  }
+  input:focus,select:focus{
+    outline:none;border-color:var(--green-500);
+    box-shadow:0 0 0 3px rgba(61,158,114,.13);
+  }
+  input.err{border-color:var(--red);background:#fff8f8;}
+  .unit{font-size:12px;color:var(--ink-soft);margin-left:4px;}
+
+  /* ---------- 药型选择 ---------- */
+  .drug-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;}
+  .drug{
+    border:1.5px solid var(--line);border-radius:9px;padding:13px 14px;cursor:pointer;
+    transition:all .16s;background:#fcfdfc;user-select:none;position:relative;
+  }
+  .drug:hover{border-color:var(--green-500);background:var(--green-50);}
+  .drug.on{
+    border-color:var(--green-600);background:var(--green-50);
+    box-shadow:0 0 0 3px rgba(61,158,114,.14);
+  }
+  .drug .dn{font-weight:700;font-size:14.5px;color:var(--green-800);margin-bottom:3px;}
+  .drug .dd{font-size:11.5px;color:var(--ink-soft);line-height:1.5;}
+  .drug.on::after{
+    content:"✓";position:absolute;top:9px;right:11px;
+    color:var(--green-600);font-weight:700;font-size:14px;
+  }
+
+  /* ---------- 中间量 ---------- */
+  .inline-calc{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;
+    margin-top:15px;padding:11px 15px;border-radius:8px;
+    background:var(--green-50);border:1px dashed #bcd9c9;
+    font-size:13.5px;
+  }
+  .inline-calc b{color:var(--green-800);font-size:16px;}
+
+  /* ---------- 结果 ---------- */
+  .result{
+    border-radius:11px;padding:22px 24px;margin-bottom:18px;border:2px solid;
+    transition:background .25s,border-color .25s;
+  }
+  .result.lv0{background:#eef8f1;border-color:#4fa877;}
+  .result.lv1{background:var(--amber-bg);border-color:#d4a83a;}
+  .result.lv2{background:var(--orange-bg);border-color:#d4754b;}
+  .result.lv3{background:var(--red-bg);border-color:#c04a4a;}
+  .result-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:14px;}
+  .badge{
+    font-size:26px;font-weight:800;letter-spacing:1px;line-height:1;
+  }
+  .lv0 .badge,.lv0 .verdict{color:#2a6b45;}
+  .lv1 .badge,.lv1 .verdict{color:#8a6508;}
+  .lv2 .badge,.lv2 .verdict{color:#a8441c;}
+  .lv3 .badge,.lv3 .verdict{color:#8c1a1a;}
+  .verdict{font-size:17px;font-weight:700;}
+  .result-head .tag{
+    font-size:12px;padding:2px 9px;border-radius:11px;
+    background:rgba(255,255,255,.7);color:var(--ink-soft);
+  }
+
+  .param-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+    gap:10px;margin-top:6px;
+  }
+  .param{
+    background:rgba(255,255,255,.78);border-radius:8px;padding:11px 12px;text-align:center;
+  }
+  .param .pk{font-size:11.5px;color:var(--ink-soft);margin-bottom:3px;}
+  .param .pv{font-size:17px;font-weight:700;color:var(--green-800);line-height:1.25;}
+  .param .pu{font-size:11px;color:var(--ink-soft);font-weight:400;}
+
+  .reason{margin-top:17px;padding-top:14px;border-top:1px dashed rgba(0,0,0,.13);}
+  .reason h4{font-size:13px;color:var(--ink-soft);font-weight:700;margin-bottom:8px;letter-spacing:.5px;}
+  .reason li{
+    font-size:13.5px;margin-bottom:6px;padding-left:17px;position:relative;list-style:none;
+  }
+  .reason li::before{
+    content:"·";position:absolute;left:5px;top:-1px;font-weight:900;color:var(--green-600);font-size:17px;
+  }
+
+  /* ---------- 按钮 ---------- */
+  .actions{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:18px;}
+  button{
+    font-family:inherit;font-size:14px;padding:10px 20px;border-radius:8px;
+    border:1px solid transparent;cursor:pointer;transition:all .15s;font-weight:600;
+  }
+  .btn-main{background:var(--green-600);color:#fff;}
+  .btn-main:hover{background:var(--green-700);}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--green-500);color:var(--green-700);}
+  .btn-danger{background:#fff;border-color:#e0c4c4;color:var(--red);}
+  .btn-danger:hover{background:#fdf4f4;}
+
+  /* ---------- 历史 ---------- */
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead th{
+    background:var(--green-50);color:var(--green-800);font-weight:700;
+    padding:9px 8px;text-align:left;border-bottom:2px solid #cfe3d7;white-space:nowrap;
+  }
+  tbody td{padding:9px 8px;border-bottom:1px solid #eef3ef;vertical-align:middle;}
+  tbody tr:hover{background:#fafcfa;}
+  .empty{text-align:center;color:var(--ink-soft);padding:26px 0;font-size:13.5px;}
+  .pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:10px;font-weight:700;}
+  .pill.lv0{background:#e0f2e7;color:#2a6b45;}
+  .pill.lv1{background:#fbf0cf;color:#8a6508;}
+  .pill.lv2{background:#fbe3d5;color:#a8441c;}
+  .pill.lv3{background:#f9dcdc;color:#8c1a1a;}
+  .scroll{overflow-x:auto;}
+
+  /* ---------- 作业单打印区 ---------- */
+  #sheet{display:none;}
+  @media print{
+    body{background:#fff;}
+    header,.card,.actions,.result,#historyCard{display:none !important;}
+    #sheet{
+      display:block !important;padding:0;color:#000;
+    }
+    #sheet table{font-size:11.5pt;}
+    #sheet th,#sheet td{border:1px solid #999;padding:7px 9px;}
+  }
+  .sheet-inner{padding:10px;}
+  .sheet-title{text-align:center;font-size:19px;font-weight:700;margin-bottom:4px;letter-spacing:1px;}
+  .sheet-sub{text-align:center;font-size:12px;color:#555;margin-bottom:18px;}
+  .sheet-sec{margin-bottom:16px;}
+  .sheet-sec h3{font-size:14px;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid #bbb;}
+  .sheet-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:13px;}
+  .sheet-foot{margin-top:26px;font-size:12px;color:#666;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;}
+
+  footer{text-align:center;font-size:12px;color:#9aa8a0;padding:22px 0 0;}
+
+  @media(max-width:560px){
+    .card{padding:17px 15px;}
+    .brand{font-size:18px;}
+    .badge{font-size:22px;}
+    .verdict{font-size:15px;}
+    .param .pv{font-size:15px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand"><span class="leaf"></span>慧愈青峦<span class="ver">V1.0</span></div>
+    <div class="subtitle">工况自适应施药方案辅助决策系统 · 林业植保喷雾装置配套工具</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 作业信息 ============ -->
+  <div class="card">
+    <div class="card-title">一、作业基本信息</div>
+    <div class="grid">
+      <div class="field">
+        <label>作业地点</label>
+        <input type="text" id="site" placeholder="如：龟峰山 3 号林班" value="">
+      </div>
+      <div class="field">
+        <label>作业日期</label>
+        <input type="date" id="date">
+      </div>
+      <div class="field">
+        <label>作业平台</label>
+        <select id="platform">
+          <option value="手持背负式">手持 / 背负式喷雾器</option>
+          <option value="植保无人机">植保无人机</option>
+          <option value="车载高射程">车载高射程喷雾机</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 气象工况 ============ -->
+  <div class="card">
+    <div class="card-title">二、气象工况（层结感知）</div>
+    <div class="hint">上下两点温差是判定逆温的核心依据。上点应高于下点至少 1.5 m。</div>
+    <div class="grid">
+      <div class="field">
+        <label>风速<span class="req">*</span></label>
+        <input type="number" id="wind" step="0.1" min="0" max="20" placeholder="0.0" value="1.5">
+      </div>
+      <div class="field">
+        <label>上点温度 T_up<span class="req">*</span></label>
+        <input type="number" id="tUp" step="0.01" placeholder="如 23.45" value="23.42">
+      </div>
+      <div class="field">
+        <label>下点温度 T_down<span class="req">*</span></label>
+        <input type="number" id="tDown" step="0.01" placeholder="如 23.38" value="23.38">
+      </div>
+      <div class="field">
+        <label>测温基线 Δz</label>
+        <input type="number" id="dz" step="0.1" min="0.1" max="10" value="1.8">
+        <span class="unit">m</span>
+      </div>
+    </div>
+    <div class="inline-calc">
+      <span>垂直温度梯度 Γ =</span>
+      <b id="gammaOut">—</b>
+      <span>℃/m</span>
+      <span style="color:var(--ink-soft);font-size:12.5px;" id="gammaNote"></span>
+    </div>
+  </div>
+
+  <!-- ============ 药液工况 ============ -->
+  <div class="card">
+    <div class="card-title">三、药液工况（药型适配）</div>
+    <div class="hint">不同剂型的粘度与表面张力差异显著，需按药型补偿雾化参数。</div>
+    <div class="drug-grid" id="drugGrid">
+      <div class="drug on" data-key="乳油">
+        <div class="dn">乳油</div>
+        <div class="dd">低粘度，物性接近水</div>
+      </div>
+      <div class="drug" data-key="悬浮剂">
+        <div class="dn">悬浮剂</div>
+        <div class="dd">中高粘度，含颗粒易沉淀</div>
+      </div>
+      <div class="drug" data-key="生物制剂">
+        <div class="dn">生物制剂</div>
+        <div class="dd">含活体，对剪切敏感</div>
+      </div>
+      <div class="drug" data-key="矿物油">
+        <div class="dn">矿物油</div>
+        <div class="dd">低表面张力，易过度雾化</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 结果 ============ -->
+  <div class="result lv0" id="result">
+    <div class="result-head">
+      <span class="badge" id="lvCode">L0</span>
+      <span class="verdict" id="verdict">待计算</span>
+      <span class="tag" id="levelTag">层结状态</span>
+    </div>
+
+    <div class="param-grid" id="paramGrid"></div>
+
+    <div class="reason">
+      <h4>决策依据</h4>
+      <ul id="reasonList"></ul>
+    </div>
+  </div>
+
+  <!-- ============ 操作 ============ -->
+  <div class="actions">
+    <button class="btn-main" id="btnSave">保存本次记录</button>
+    <button class="btn-ghost" id="btnPrint">打印作业单</button>
+    <button class="btn-ghost" id="btnCsv">导出 CSV</button>
+    <button class="btn-danger" id="btnClear">清空历史</button>
+  </div>
+
+  <!-- ============ 历史 ============ -->
+  <div class="card" id="historyCard">
+    <div class="card-title">历史作业记录</div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>时间</th><th>地点</th><th>平台</th><th>药型</th>
+            <th>风速</th><th>Γ</th><th>等级</th><th>粒径档</th><th>射角</th>
+          </tr>
+        </thead>
+        <tbody id="histBody">
+          <tr><td colspan="9" class="empty">暂无记录。填写参数后点击「保存本次记录」。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>慧愈青峦 · 工况自适应施药方案辅助决策系统 V1.0　|　本工具输出仅供作业参考，实际施药请遵守当地农药安全使用规定</footer>
+</div>
+
+<!-- ============ 打印用作业单 ============ -->
+<div id="sheet">
+  <div class="sheet-inner">
+    <div class="sheet-title">慧愈青峦 · 施药作业参数单</div>
+    <div class="sheet-sub">工况自适应施药方案辅助决策系统 V1.0 生成</div>
+
+    <div class="sheet-sec">
+      <h3>一、作业信息</h3>
+      <div class="sheet-meta">
+        <div>作业地点：<span id="sSite">—</span></div>
+        <div>作业日期：<span id="sDate">—</span></div>
+        <div>作业平台：<span id="sPlatform">—</span></div>
+        <div>药液类型：<span id="sDrug">—</span></div>
+      </div>
+    </div>
+
+    <div class="sheet-sec">
+      <h3>二、工况判定</h3>
+      <table>
+        <tr><th style="width:38%">项目</th><th>实测 / 判定值</th></tr>
+        <tr><td>风速</td><td><span id="sWind">—</span> m/s</td></tr>
+        <tr><td>上点温度 T_up</td><td><span id="sTUp">—</span> ℃</td></tr>
+        <tr><td>下点温度 T_down</td><td><span id="sTDown">—</span> ℃</td></tr>
+        <tr><td>测温基线 Δz</td><td><span id="sDz">—</span> m</td></tr>
+        <tr><td>垂直温度梯度 Γ</td><td><span id="sGamma">—</span> ℃/m</td></tr>
+        <tr><td>层结等级</td><td><strong><span id="sLevel">—</span></strong></td></tr>
+        <tr><td>作业判定</td><td><strong><span id="sVerdict">—</span></strong></td></tr>
+      </table>
+    </div>
+
+    <div class="sheet-sec">
+      <h3>三、推荐喷洒参数</h3>
+      <table>
+        <tr><th style="width:38%">参数</th><th>推荐值</th></tr>
+        <tr><td>雾滴粒径档位</td><td><span id="sSizeTier">—</span></td></tr>
+        <tr><td>目标雾滴粒径</td><td><span id="sSize">—</span></td></tr>
+        <tr><td>喷头通径</td><td><span id="sBore">—</span></td></tr>
+        <tr><td>工作压力</td><td><span id="sPressure">—</span></td></tr>
+        <tr><td>抛射角</td><td><span id="sAngle">—</span></td></tr>
+        <tr><td>相对喷洒流量</td><td><span id="sFlow">—</span></td></tr>
+      </table>
+    </div>
+
+    <div class="sheet-foot">
+      <div>操作人员签字：＿＿＿＿＿＿＿＿</div>
+      <div>技术负责人签字：＿＿＿＿＿＿＿＿</div>
+      <div>生成时间：<span id="sNow">—</span></div>
+      <div>本单由决策系统自动生成，随作业记录归档</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   慧愈青峦 · 工况自适应施药方案辅助决策系统 V1.0
+   核心逻辑：气象工况（双因子层结判定） × 药液工况（药型参数补偿）
+   ===================================================================== */
+
+/* ---------- 系统参数配置 ---------- */
+var CONFIG = {
+  version: 'V1.0',
+
+  // 层结判定阈值（单位 ℃/m），需按实际观测数据标定
+  threshold: {
+    weak: 0.025,      // 弱逆温上限
+    strong: 0.08      // 强逆温下限
+  },
+
+  // 风速分档（m/s）
+  wind: {
+    low: 2.0,
+    high: 4.0
+  },
+
+  // 各层结等级对应的气象侧参数
+  weather: {
+    L0: { offset: 0, angle: 45, flow: 100, label: '可正常作业', desc: '递减或中性层结，垂直混合充分' },
+    L1: { offset: 1, angle: 40, flow: 100, label: '谨慎作业',   desc: '弱逆温，垂直混合偏弱' },
+    L2: { offset: 2, angle: 35, flow: 90,  label: '限制作业',   desc: '中等逆温，雾滴滞留风险高' },
+    L3: { offset: 2, angle: 20, flow: 70,  label: '禁止高空喷洒', desc: '强逆温，雾滴易悬浮漂移' }
+  },
+
+  // 粒径档位定义
+  sizeTier: {
+    1: { name: '档位 1', um: 150, text: '约 150 μm（细雾）' },
+    2: { name: '档位 2', um: 200, text: '约 200 μm（中雾）' },
+    3: { name: '档位 3', um: 250, text: '约 250 μm（粗雾）' }
+  },
+
+  // 基准机械参数（乳油、L0 工况下的取值）
+  base: {
+    pressure: 0.45,   // MPa
+    bore: 1.00        // mm
+  },
+
+  // 药型参数补偿
+  drug: {
+    '乳油': {
+      offset: 0, pressureFactor: 1.00, pressureCap: null,
+      boreFactor: 1.00, angleOffset: 0,
+      trait: '低粘度、表面张力中等',
+      note: '物性接近水，采用标准参数即可'
+    },
+    '悬浮剂': {
+      offset: -1, pressureFactor: 1.10, pressureCap: null,
+      boreFactor: 1.20, angleOffset: 0,
+      trait: '中高粘度、含固体颗粒',
+      note: '高粘度需增压致能，同时加大通径防止颗粒堵塞'
+    },
+    '生物制剂': {
+      offset: 1, pressureFactor: 1.00, pressureCap: 0.30,
+      boreFactor: 1.20, angleOffset: 0,
+      trait: '含活体、对剪切敏感',
+      note: '限制工作压力以保护菌体活性，改由加大通径实现粒径加粗'
+    },
+    '矿物油': {
+      offset: 1, pressureFactor: 0.90, pressureCap: null,
+      boreFactor: 1.00, angleOffset: -5,
+      trait: '低表面张力、粘度低',
+      note: '低表面张力易过度雾化，主动加粗雾滴并压低射角防漂移'
+    }
+  }
+};
+
+/* ---------- 运行时状态 ---------- */
+var state = {
+  drug: '乳油',
+  records: [],
+  last: null
+};
+
+/* ---------- 工具函数 ---------- */
+function $(id) { return document.getElementById(id); }
+
+function num(el, fallback) {
+  var v = parseFloat(el.value);
+  return isNaN(v) ? fallback : v;
+}
+
+function clamp(v, lo, hi) {
+  return Math.min(hi, Math.max(lo, v));
+}
+
+function fmt(v, digits) {
+  if (v === null || v === undefined || isNaN(v)) return '—';
+  return Number(v).toFixed(digits);
+}
+
+function nowText() {
+  var d = new Date();
+  function p(n) { return n < 10 ? '0' + n : '' + n; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+         ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+}
+
+function todayValue() {
+  var d = new Date();
+  function p(n) { return n < 10 ? '0' + n : '' + n; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+
+/* ---------- 核心一：层结判定 ---------- */
+function calcGamma(tUp, tDown, dz) {
+  if (!dz || dz <= 0) return null;
+  return (tUp - tDown) / dz;
+}
+
+function judgeLevel(gamma, wind) {
+  if (gamma === null) return 'L0';
+
+  // 强逆温：无论风速如何，直接禁喷
+  if (gamma > CONFIG.threshold.strong) return 'L3';
+
+  // 中等逆温
+  if (gamma > CONFIG.threshold.weak) return 'L2';
+
+  // 弱逆温：仅在风速低于阈值时成立
+  if (gamma > 0) {
+    return (wind < CONFIG.wind.low) ? 'L1' : 'L0';
+  }
+
+  // 递减或中性层结
+  return 'L0';
+}
+
+/* ---------- 核心二：参数解算 ---------- */
+function solve(gamma, wind, drugKey) {
+  var drug = CONFIG.drug[drugKey];
+  var level = judgeLevel(gamma, wind);
+  var weather = CONFIG.weather[level];
+
+  // 粒径档位偏移：气象安全要求与药型补偿取更保守（更粗）的一侧
+  var offset = Math.max(weather.offset, drug.offset);
+  var tier = clamp(1 + offset, 1, 3);
+
+  // 抛射角：取更低的（更保守）一侧
+  var angle = Math.min(weather.angle, 45 + drug.angleOffset);
+
+  // 流量：由气象等级决定
+  var flow = weather.flow;
+
+  // 压力：先按药型系数计算，再受药型上限约束
+  var pressure = CONFIG.base.pressure * drug.pressureFactor;
+  var pressureCapped = false;
+  if (drug.pressureCap !== null && pressure > drug.pressureCap) {
+    pressure = drug.pressureCap;
+    pressureCapped = true;
+  }
+
+  // 通径：受药型系数调整
+  var bore = CONFIG.base.bore * drug.boreFactor;
+
+  return {
+    level: level,
+    levelDesc: weather.desc,
+    levelLabel: weather.label,
+    banned: level === 'L3',
+    tier: tier,
+    tierName: CONFIG.sizeTier[tier].text,
+    tierUm: CONFIG.sizeTier[tier].um,
+    angle: angle,
+    flow: flow,
+    pressure: pressure,
+    pressureCapped: pressureCapped,
+    bore: bore,
+    drugKey: drugKey,
+    wind: wind,
+    gamma: gamma
+  };
+}
+
+/* ---------- 核心三：生成决策说明 ---------- */
+function explain(r) {
+  var list = [];
+  var drug = CONFIG.drug[r.drugKey];
+
+  // 层结说明
+  if (r.level === 'L0') {
+    list.push('垂直温度梯度为 ' + fmt(r.gamma, 4) + ' ℃/m，大气处于递减或中性层结，垂直方向混合充分，雾滴可以正常沉降。');
+  } else if (r.level === 'L1') {
+    list.push('垂直温度梯度为 ' + fmt(r.gamma, 4) + ' ℃/m，出现弱逆温，且风速低于 ' + CONFIG.wind.low + ' m/s，缺少湍流扰动，雾滴沉降偏慢。');
+  } else if (r.level === 'L2') {
+    list.push('垂直温度梯度为 ' + fmt(r.gamma, 4) + ' ℃/m，达到中等逆温区间，雾滴易悬浮滞留，需加粗雾滴并压低射角。');
+  } else {
+    list.push('垂直温度梯度为 ' + fmt(r.gamma, 4) + ' ℃/m，超过 ' + CONFIG.threshold.strong + ' ℃/m 的强逆温阈值，近地层形成稳定“盖子”，雾滴长时间悬停并可能远距离漂移。');
+  }
+
+  // 药型说明
+  list.push(r.drugKey + '的物性特征为' + drug.trait + '，' + drug.note + '。');
+
+  // 冲突裁决说明
+  if (r.level !== 'L0' && drug.offset < CONFIG.weather[r.level].offset) {
+    list.push('气象侧要求加粗至 ' + CONFIG.weather[r.level].offset + ' 档，药型侧要求 ' +
+      (drug.offset >= 0 ? '+' + drug.offset : drug.offset) + ' 档，两者方向相反；' +
+      '按“防漂移优先于覆盖”的原则，取更保守的 ' + CONFIG.weather[r.level].offset + ' 档，' +
+      '覆盖不足通过提高喷洒流量补偿。');
+  } else if (drug.offset > CONFIG.weather[r.level].offset) {
+    list.push('药型侧要求加粗至 ' + drug.offset + ' 档，高于气象侧所需的 ' +
+      CONFIG.weather[r.level].offset + ' 档，按更保守一侧取 ' + drug.offset + ' 档。');
+  }
+
+  // 压力受限说明：这是「气象要求加粗 × 药液限制压力」的典型冲突
+  if (r.pressureCapped) {
+    var conflict = (r.level !== 'L0') ? '气象侧要求加粗雾滴，常规做法是提高工作压力；' : '';
+    list.push(conflict + '但' + r.drugKey + '对剪切敏感，压力不得超过 ' +
+      fmt(drug.pressureCap, 2) + ' MPa，构成压力冲突。处理方式：维持压力上限不变，' +
+      '改由增大喷头通径（' + fmt(r.bore, 2) + ' mm）实现加粗，不突破压力约束。');
+  }
+
+  // 禁喷提示
+  if (r.banned) {
+    list.push('当前工况判定为禁止高空喷洒。如确需作业，仅允许贴地定向点喷，并应在作业记录中注明原因。');
+  }
+
+  return list;
+}
+
+/* ---------- 渲染 ---------- */
+function render() {
+  var tUp = num($('tUp'), 0);
+  var tDown = num($('tDown'), 0);
+  var dz = num($('dz'), 1.8);
+  var wind = num($('wind'), 0);
+
+  var gamma = calcGamma(tUp, tDown, dz);
+
+  // 中间量显示
+  $('gammaOut').textContent = fmt(gamma, 4);
+  var note = '';
+  if (gamma === null) note = '（基线无效）';
+  else if (gamma > CONFIG.threshold.strong) note = '强逆温';
+  else if (gamma > CONFIG.threshold.weak) note = '中等逆温';
+  else if (gamma > 0) note = '弱逆温';
+  else note = '正常递减 / 中性';
+  $('gammaNote').textContent = note;
+
+  if (gamma === null) { $('result').className = 'result lv0'; $('verdict').textContent = '参数无效'; return; }
+
+  var r = solve(gamma, wind, state.drug);
+  state.last = r;
+
+  // 等级徽标
+  var lvClass = 'lv' + r.level.charAt(1);
+  $('result').className = 'result ' + lvClass;
+  $('lvCode').textContent = r.level;
+  $('verdict').textContent = r.banned ? '禁止高空喷洒' : r.levelLabel;
+  $('levelTag').textContent = r.levelDesc;
+
+  // 参数卡片
+  var params = [
+    { k: '雾滴粒径', v: r.tierUm, u: 'μm' },
+    { k: '粒径档位', v: r.tier, u: '/ 3' },
+    { k: '喷头通径', v: fmt(r.bore, 2), u: 'mm' },
+    { k: '工作压力', v: fmt(r.pressure, 2), u: 'MPa' },
+    { k: '抛射角', v: r.angle, u: '°' },
+    { k: '相对流量', v: r.flow, u: '%' }
+  ];
+  var html = '';
+  for (var i = 0; i < params.length; i++) {
+    html += '<div class="param"><div class="pk">' + params[i].k + '</div>' +
+            '<div class="pv">' + params[i].v + '<span class="pu"> ' + params[i].u + '</span></div></div>';
+  }
+  $('paramGrid').innerHTML = html;
+
+  // 决策依据
+  var reasons = explain(r);
+  var rHtml = '';
+  for (var j = 0; j < reasons.length; j++) {
+    rHtml += '<li>' + reasons[j] + '</li>';
+  }
+  $('reasonList').innerHTML = rHtml;
+}
+
+/* ---------- 记录保存 ---------- */
+function saveRecord() {
+  if (!state.last) { alert('请先填写有效参数'); return; }
+  var r = state.last;
+  var rec = {
+    time: nowText(),
+    site: $('site').value.trim() || '未填写',
+    platform: $('platform').value,
+    drug: r.drugKey,
+    wind: r.wind,
+    gamma: r.gamma,
+    level: r.level,
+    tier: r.tier,
+    um: r.tierUm,
+    angle: r.angle,
+    flow: r.flow,
+    pressure: r.pressure,
+    bore: r.bore,
+    verdict: r.banned ? '禁止高空喷洒' : r.levelLabel
+  };
+  state.records.unshift(rec);
+  renderHistory();
+}
+
+function renderHistory() {
+  var body = $('histBody');
+  if (state.records.length === 0) {
+    body.innerHTML = '<tr><td colspan="9" class="empty">暂无记录。填写参数后点击「保存本次记录」。</td></tr>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < state.records.length; i++) {
+    var x = state.records[i];
+    html += '<tr>' +
+      '<td>' + x.time.slice(5) + '</td>' +
+      '<td>' + escapeHtml(x.site) + '</td>' +
+      '<td>' + escapeHtml(x.platform) + '</td>' +
+      '<td>' + x.drug + '</td>' +
+      '<td>' + fmt(x.wind, 1) + ' m/s</td>' +
+      '<td>' + fmt(x.gamma, 4) + '</td>' +
+      '<td><span class="pill lv' + x.level.charAt(1) + '">' + x.level + '</span></td>' +
+      '<td>' + x.tier + '（' + x.um + ' μm）</td>' +
+      '<td>' + x.angle + '°</td>' +
+      '</tr>';
+  }
+  body.innerHTML = html;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+/* ---------- 打印作业单 ---------- */
+function fillSheet() {
+  var r = state.last;
+  if (!r) return;
+  $('sSite').textContent = $('site').value.trim() || '—';
+  $('sDate').textContent = $('date').value || todayValue();
+  $('sPlatform').textContent = $('platform').value;
+  $('sDrug').textContent = r.drugKey;
+  $('sWind').textContent = fmt(r.wind, 1);
+  $('sTUp').textContent = fmt(num($('tUp'), 0), 2);
+  $('sTDown').textContent = fmt(num($('tDown'), 0), 2);
+  $('sDz').textContent = fmt(num($('dz'), 1.8), 2);
+  $('sGamma').textContent = fmt(r.gamma, 4);
+  $('sLevel').textContent = r.level + '（' + r.levelDesc + '）';
+  $('sVerdict').textContent = r.banned ? '禁止高空喷洒' : r.levelLabel;
+  $('sSizeTier').textContent = r.tier + ' / 3';
+  $('sSize').textContent = r.tierName;
+  $('sBore').textContent = fmt(r.bore, 2) + ' mm';
+  $('sPressure').textContent = fmt(r.pressure, 2) + ' MPa' + (r.pressureCapped ? '（受药型上限约束）' : '');
+  $('sAngle').textContent = r.angle + '°';
+  $('sFlow').textContent = r.flow + ' %';
+  $('sNow').textContent = nowText();
+}
+
+/* ---------- 导出 CSV ---------- */
+function exportCsv() {
+  if (state.records.length === 0) { alert('暂无记录可导出'); return; }
+  var head = ['时间', '地点', '平台', '药型', '风速(m/s)', 'Γ(℃/m)', '等级', '判定',
+              '粒径档位', '粒径(μm)', '抛射角(°)', '流量(%)', '压力(MPa)', '通径(mm)'];
+  var lines = [head.join(',')];
+  for (var i = 0; i < state.records.length; i++) {
+    var x = state.records[i];
+    lines.push([
+      x.time, x.site, x.platform, x.drug, fmt(x.wind, 1), fmt(x.gamma, 4),
+      x.level, x.verdict, x.tier, x.um, x.angle, x.flow,
+      fmt(x.pressure, 2), fmt(x.bore, 2)
+    ].map(function (v) {
+      v = String(v);
+      return /[,"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+    }).join(','));
+  }
+  var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '施药作业记录_' + todayValue() + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+/* ---------- 清空 ---------- */
+function clearHistory() {
+  if (state.records.length === 0) return;
+  if (!confirm('确定清空全部历史记录？此操作不可撤销。')) return;
+  state.records = [];
+  renderHistory();
+}
+
+/* ---------- 事件绑定 ---------- */
+function bindEvents() {
+  var inputs = ['site', 'date', 'platform', 'wind', 'tUp', 'tDown', 'dz'];
+  for (var i = 0; i < inputs.length; i++) {
+    var el = $(inputs[i]);
+    if (!el) continue;
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  }
+
+  var cards = $('drugGrid').getElementsByClassName('drug');
+  for (var k = 0; k < cards.length; k++) {
+    cards[k].addEventListener('click', function () {
+      for (var m = 0; m < cards.length; m++) cards[m].classList.remove('on');
+      this.classList.add('on');
+      state.drug = this.getAttribute('data-key');
+      render();
+    });
+  }
+
+  $('btnSave').addEventListener('click', saveRecord);
+  $('btnPrint').addEventListener('click', function () {
+    if (!state.last) { alert('请先填写有效参数'); return; }
+    fillSheet();
+    window.print();
+  });
+  $('btnCsv').addEventListener('click', exportCsv);
+  $('btnClear').addEventListener('click', clearHistory);
+}
+
+/* ---------- 初始化 ---------- */
+function init() {
+  $('date').value = todayValue();
+  bindEvents();
+  render();
+  renderHistory();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
