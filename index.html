@@ -6,111 +6,62 @@
 <title>慧愈青峦 · 工况自适应施药方案辅助决策系统 V1.0</title>
 <style>
   :root{
-    --green-900:#132a20;
-    --green-800:#1b3b2f;
-    --green-700:#245a45;
-    --green-600:#2e7d5b;
-    --green-500:#3d9e72;
-    --green-100:#e3efe8;
-    --green-50:#f2f8f4;
-    --amber:#b8860b;
-    --amber-bg:#fdf6e3;
-    --orange:#c0552b;
-    --orange-bg:#fdf0e8;
-    --red:#a32020;
-    --red-bg:#fbeaea;
-    --ink:#1f2a25;
-    --ink-soft:#5a6b62;
-    --line:#d8e2db;
-    --paper:#ffffff;
-    --bg:#f5f7f4;
+    --green-900:#132a20; --green-800:#1b3b2f; --green-700:#245a45;
+    --green-600:#2e7d5b; --green-500:#3d9e72; --green-100:#e3efe8; --green-50:#f2f8f4;
+    --amber:#b8860b; --amber-bg:#fdf6e3;
+    --orange:#c0552b; --orange-bg:#fdf0e8;
+    --red:#a32020; --red-bg:#fbeaea;
+    --blue:#2c6e9b; --blue-bg:#eef4fa;
+    --ink:#1f2a25; --ink-soft:#5a6b62; --line:#d8e2db; --paper:#fff; --bg:#f5f7f4;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
-    background:var(--bg);color:var(--ink);
-    line-height:1.65;font-size:15px;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased;}
   .wrap{max-width:920px;margin:0 auto;padding:0 16px 64px;}
 
-  /* ---------- 顶栏 ---------- */
-  header{
-    background:linear-gradient(135deg,var(--green-800),var(--green-600));
-    color:#fff;padding:26px 16px 22px;margin-bottom:22px;
-    border-bottom:4px solid var(--green-500);
-  }
+  header{background:linear-gradient(135deg,var(--green-800),var(--green-600));color:#fff;
+    padding:26px 16px 22px;margin-bottom:22px;border-bottom:4px solid var(--green-500);}
   .header-inner{max-width:920px;margin:0 auto;}
   .brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:1px;}
   .leaf{width:26px;height:26px;flex:0 0 26px;background:#8fd4a8;border-radius:50% 0 50% 50%;transform:rotate(-45deg);}
   .subtitle{font-size:13px;opacity:.85;margin-top:6px;letter-spacing:.5px;}
   .ver{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid rgba(255,255,255,.45);border-radius:10px;margin-left:8px;vertical-align:middle;}
 
-  /* ---------- 视图切换 ---------- */
   .tabs{display:flex;gap:9px;margin-bottom:18px;}
-  .tab{
-    flex:1;padding:11px 16px;border:1.5px solid var(--line);background:#fff;border-radius:9px;
-    font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;
-    transition:all .16s;
-  }
+  .tab{flex:1;padding:11px 16px;border:1.5px solid var(--line);background:#fff;border-radius:9px;
+    font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:all .16s;}
   .tab:hover{border-color:var(--green-500);color:var(--green-700);}
   .tab.active{background:var(--green-600);border-color:var(--green-600);color:#fff;}
-  .view{display:none;}
-  .view.active{display:block;}
+  .view{display:none;} .view.active{display:block;}
 
-  /* ---------- 卡片 ---------- */
-  .card{
-    background:var(--paper);border:1px solid var(--line);border-radius:10px;
-    padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(27,59,47,.05);
-  }
-  .card-title{
-    font-size:15px;font-weight:700;color:var(--green-800);
-    padding-left:11px;border-left:4px solid var(--green-500);
-    margin-bottom:16px;letter-spacing:.5px;
-  }
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(27,59,47,.05);}
+  .card-title{font-size:15px;font-weight:700;color:var(--green-800);
+    padding-left:11px;border-left:4px solid var(--green-500);margin-bottom:16px;letter-spacing:.5px;}
   .hint{font-size:12.5px;color:var(--ink-soft);margin-top:-8px;margin-bottom:14px;}
 
-  /* ---------- 表单 ---------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 18px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 18px;}
   .field label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:5px;}
   .field label .req{color:var(--red);margin-left:2px;}
   input[type=text],input[type=number],input[type=date],select{
     width:100%;padding:9px 11px;font-size:14.5px;font-family:inherit;
-    border:1px solid var(--line);border-radius:7px;background:#fcfdfc;color:var(--ink);
-    transition:border-color .15s,box-shadow .15s;
-  }
-  input:focus,select:focus,textarea:focus{
-    outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(61,158,114,.13);
-  }
-  input.err{border-color:var(--red);background:#fff8f8;}
+    border:1px solid var(--line);border-radius:7px;background:#fcfdfc;color:var(--ink);transition:border-color .15s,box-shadow .15s;}
+  input:focus,select:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(61,158,114,.13);}
   .unit{font-size:12px;color:var(--ink-soft);margin-left:4px;}
-  textarea{
-    width:100%;min-height:160px;padding:11px;font-family:Consolas,Monaco,"Courier New",monospace;
-    font-size:12.5px;line-height:1.7;border:1px solid var(--line);border-radius:8px;
-    background:#fcfdfc;color:var(--ink);resize:vertical;
-  }
 
-  /* ---------- 药型选择 ---------- */
   .drug-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;}
-  .drug{
-    border:1.5px solid var(--line);border-radius:9px;padding:13px 14px;cursor:pointer;
-    transition:all .16s;background:#fcfdfc;user-select:none;position:relative;
-  }
+  .drug{border:1.5px solid var(--line);border-radius:9px;padding:13px 14px;cursor:pointer;
+    transition:all .16s;background:#fcfdfc;user-select:none;position:relative;}
   .drug:hover{border-color:var(--green-500);background:var(--green-50);}
   .drug.on{border-color:var(--green-600);background:var(--green-50);box-shadow:0 0 0 3px rgba(61,158,114,.14);}
   .drug .dn{font-weight:700;font-size:14.5px;color:var(--green-800);margin-bottom:3px;}
   .drug .dd{font-size:11.5px;color:var(--ink-soft);line-height:1.5;}
   .drug.on::after{content:"✓";position:absolute;top:9px;right:11px;color:var(--green-600);font-weight:700;font-size:14px;}
 
-  /* ---------- 中间量 ---------- */
-  .inline-calc{
-    display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;
-    margin-top:15px;padding:11px 15px;border-radius:8px;
-    background:var(--green-50);border:1px dashed #bcd9c9;font-size:13.5px;
-  }
+  .inline-calc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;
+    margin-top:15px;padding:11px 15px;border-radius:8px;background:var(--green-50);border:1px dashed #bcd9c9;font-size:13.5px;}
   .inline-calc b{color:var(--green-800);font-size:16px;}
 
-  /* ---------- 结果 ---------- */
   .result{border-radius:11px;padding:22px 24px;margin-bottom:18px;border:2px solid;transition:background .25s,border-color .25s;}
   .result.lv0{background:#eef8f1;border-color:#4fa877;}
   .result.lv1{background:var(--amber-bg);border-color:#d4a83a;}
@@ -136,23 +87,23 @@
   .reason li{font-size:13.5px;margin-bottom:6px;padding-left:17px;position:relative;list-style:none;}
   .reason li::before{content:"·";position:absolute;left:5px;top:-1px;font-weight:900;color:var(--green-600);font-size:17px;}
 
-  /* ---------- 按钮 ---------- */
+  .notice{background:var(--blue-bg);border:1px solid #b9d3e8;border-radius:8px;
+    padding:11px 14px;font-size:13px;color:#1f4e6b;margin-top:14px;}
+  .notice.warn{background:var(--amber-bg);border-color:#e2cd8f;color:#7a5d09;}
+
   .actions{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:18px;}
-  button{
-    font-family:inherit;font-size:14px;padding:10px 20px;border-radius:8px;
-    border:1px solid transparent;cursor:pointer;transition:all .15s;font-weight:600;
-  }
-  .btn-main{background:var(--green-600);color:#fff;}
-  .btn-main:hover{background:var(--green-700);}
+  button{font-family:inherit;font-size:14px;padding:10px 20px;border-radius:8px;
+    border:1px solid transparent;cursor:pointer;transition:all .15s;font-weight:600;}
+  .btn-main{background:var(--green-600);color:#fff;} .btn-main:hover{background:var(--green-700);}
   .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);}
   .btn-ghost:hover{border-color:var(--green-500);color:var(--green-700);}
   .btn-danger{background:#fff;border-color:#e0c4c4;color:var(--red);}
   .btn-danger:hover{background:#fdf4f4;}
   .btn-sm{font-size:13px;padding:7px 14px;}
 
-  /* ---------- 历史 ---------- */
   table{width:100%;border-collapse:collapse;font-size:13px;}
-  thead th{background:var(--green-50);color:var(--green-800);font-weight:700;padding:9px 8px;text-align:left;border-bottom:2px solid #cfe3d7;white-space:nowrap;}
+  thead th{background:var(--green-50);color:var(--green-800);font-weight:700;padding:9px 8px;
+    text-align:left;border-bottom:2px solid #cfe3d7;white-space:nowrap;}
   tbody td{padding:9px 8px;border-bottom:1px solid #eef3ef;vertical-align:middle;}
   tbody tr:hover{background:#fafcfa;}
   .empty{text-align:center;color:var(--ink-soft);padding:26px 0;font-size:13.5px;}
@@ -163,43 +114,33 @@
   .pill.lv3{background:#f9dcdc;color:#8c1a1a;}
   .scroll{overflow-x:auto;}
 
-  /* ---------- 标定视图 ---------- */
-  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-bottom:16px;}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px;}
   .stat{background:var(--green-50);border:1px solid #d6e7dd;border-radius:8px;padding:12px 10px;text-align:center;}
   .stat .sk{font-size:11.5px;color:var(--ink-soft);margin-bottom:4px;}
   .stat .sv{font-size:18px;font-weight:700;color:var(--green-800);line-height:1.2;}
   .stat .su{font-size:11px;color:var(--ink-soft);font-weight:400;}
-  .chart{width:100%;height:auto;display:block;margin:4px 0 10px;}
-  .chart text{font-family:"Microsoft YaHei",sans-serif;font-size:11px;fill:#5a6b62;}
-  .diff-row{
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-    padding:10px 13px;border-radius:7px;background:#fbfdfb;border:1px solid var(--line);
-    margin-bottom:8px;font-size:13.5px;flex-wrap:wrap;
-  }
-  .diff-row .dk{color:var(--ink-soft);}
-  .diff-row .dv{font-weight:700;color:var(--green-800);}
-  .arrow{color:var(--ink-soft);margin:0 6px;}
-  .file-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;}
-  input[type=file]{font-size:13px;color:var(--ink-soft);}
-  .fmt-box{
-    background:#f7faf8;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
-    font-family:Consolas,Monaco,monospace;font-size:12px;color:var(--ink-soft);
-    white-space:pre-wrap;line-height:1.7;margin-bottom:14px;
-  }
-  .warn-box{
-    background:var(--amber-bg);border:1px solid #e2cd8f;border-radius:8px;
-    padding:11px 14px;font-size:13px;color:#7a5d09;margin-bottom:14px;
-  }
-  .ok-box{
-    background:#eef8f1;border:1px solid #a8d8bd;border-radius:8px;
-    padding:11px 14px;font-size:13px;color:#2a6b45;margin-bottom:14px;
-  }
 
-  /* ---------- 作业单打印区 ---------- */
+  .chart{width:100%;height:auto;display:block;margin:4px 0 10px;}
+  .chart text{font-family:"Microsoft YaHei",sans-serif;}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--ink-soft);margin-top:8px;}
+  .legend i{display:inline-block;width:15px;height:15px;border-radius:3px;margin-right:6px;vertical-align:-3px;}
+  .fmt-box{background:#f7faf8;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+    font-size:12.5px;color:var(--ink-soft);line-height:1.8;margin-bottom:14px;}
+
+  .wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px 18px;}
+  .wx-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center;}
+  .wx-status{margin-top:12px;padding:10px 13px;border-radius:8px;font-size:12.5px;line-height:1.7;
+    background:#f7faf8;border:1px solid var(--line);color:var(--ink-soft);}
+  .wx-status.ok{background:#eef8f1;border-color:#a8d8bd;color:#2a6b45;}
+  .wx-status.err{background:var(--amber-bg);border-color:#e2cd8f;color:#7a5d09;}
+  .src-tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;
+    background:#eef4fa;color:#1f4e6b;font-weight:700;margin-left:8px;vertical-align:middle;}
+  .src-tag.manual{background:#eeeee6;color:#6b6b5a;}
+
   #sheet{display:none;}
   @media print{
     body{background:#fff;}
-    header,.tabs,.card,.actions,.result,.view{display:none !important;}
+    header,.tabs,.card,.actions,.result,.view,.notice{display:none !important;}
     #sheet{display:block !important;padding:0;color:#000;}
     #sheet table{font-size:11.5pt;}
     #sheet th,#sheet td{border:1px solid #999;padding:7px 9px;}
@@ -215,11 +156,8 @@
   footer{text-align:center;font-size:12px;color:#9aa8a0;padding:22px 0 0;}
 
   @media(max-width:560px){
-    .card{padding:17px 15px;}
-    .brand{font-size:18px;}
-    .badge{font-size:22px;}
-    .verdict{font-size:15px;}
-    .param .pv{font-size:15px;}
+    .card{padding:17px 15px;} .brand{font-size:18px;}
+    .badge{font-size:22px;} .verdict{font-size:15px;} .param .pv{font-size:15px;}
     .tabs{flex-direction:column;}
   }
 </style>
@@ -235,16 +173,14 @@
 
 <div class="wrap">
 
-  <!-- ============ 视图切换 ============ -->
   <div class="tabs">
     <button class="tab active" data-view="plan">作业规划</button>
-    <button class="tab" data-view="calib">阈值标定</button>
+    <button class="tab" data-view="chart">ΔT 速查图</button>
   </div>
 
   <!-- ==================== 视图一：作业规划 ==================== -->
   <div class="view active" id="view-plan">
 
-    <!-- 作业信息 -->
     <div class="card">
       <div class="card-title">一、作业基本信息</div>
       <div class="grid">
@@ -267,80 +203,93 @@
       </div>
     </div>
 
-    <!-- 气象工况 -->
     <div class="card">
-      <div class="card-title">二、气象工况（层结感知）</div>
-      <div class="hint">上下两点温差是判定逆温的核心依据。上点应高于下点至少 1.5 m。</div>
+      <div class="card-title">二、获取当地实时气象（参考）</div>
+      <div class="hint">选择地点后可一键取回当天的气温、相对湿度与风速作为表单初值。列表覆盖全国 31 个省级行政区、337 个地级行政区；未收录的地点直接填经纬度即可（手机地图长按可复制坐标）。取回的是模型预报值，不是林间实测值，作业前仍须现场实测；不联网时本工具核心判定功能照常可用。</div>
+      <div class="wx-grid">
+        <div class="field">
+          <label>快速选择地点</label>
+          <select id="cityPick"><option value="">— 请选择 —</option></select>
+        </div>
+        <div class="field">
+          <label>纬度</label>
+          <input type="text" id="lat" placeholder="如 30.45">
+        </div>
+        <div class="field">
+          <label>经度</label>
+          <input type="text" id="lon" placeholder="如 114.87">
+        </div>
+      </div>
+      <div class="wx-actions">
+        <button class="btn-main btn-sm" id="btnFetch">获取实时气象</button>
+        <button class="btn-ghost btn-sm" id="btnGeo">使用我的定位</button>
+      </div>
+      <div class="wx-status" id="wxStatus">尚未获取。可直接手动填写下方气象参数，或点击上方按钮取回参考值。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">三、气象工况（蒸发 × 漂移）</div>
+      <div class="hint">温度与相对湿度共同决定蒸发速率，用干湿球温差 ΔT 表示；风速决定漂移。三者均在喷头附近测量。</div>
       <div class="grid">
         <div class="field">
-          <label>风速<span class="req">*</span></label>
-          <input type="number" id="wind" step="0.1" min="0" max="20" placeholder="0.0" value="1.5">
+          <label>气温 T<span class="req">*</span></label>
+          <input type="number" id="temp" step="0.1" min="-10" max="50" placeholder="25.0" value="25.0">
+          <span class="unit">℃</span>
         </div>
         <div class="field">
-          <label>上点温度 T_up<span class="req">*</span></label>
-          <input type="number" id="tUp" step="0.01" placeholder="如 23.45" value="23.42">
+          <label>相对湿度 RH<span class="req">*</span></label>
+          <input type="number" id="rh" step="1" min="1" max="100" placeholder="50" value="50">
+          <span class="unit">%</span>
         </div>
         <div class="field">
-          <label>下点温度 T_down<span class="req">*</span></label>
-          <input type="number" id="tDown" step="0.01" placeholder="如 23.38" value="23.38">
+          <label>风速 v<span class="req">*</span></label>
+          <input type="number" id="wind" step="0.1" min="0" max="20" placeholder="1.5" value="1.5">
+          <span class="unit">m/s</span>
         </div>
         <div class="field">
-          <label>测温基线 Δz</label>
-          <input type="number" id="dz" step="0.1" min="0.1" max="10" value="1.8">
-          <span class="unit">m</span>
+          <label>作业时刻</label>
+          <input type="number" id="hour" step="1" min="0" max="23" placeholder="9" value="9">
+          <span class="unit">时（用于逆温风险提示）</span>
         </div>
       </div>
       <div class="inline-calc">
-        <span>垂直温度梯度 Γ =</span>
-        <b id="gammaOut">—</b>
-        <span>℃/m</span>
-        <span style="color:var(--ink-soft);font-size:12.5px;" id="gammaNote"></span>
+        <span>湿球温度 T<sub>w</sub> =</span><b id="twOut">—</b><span>℃</span>
+        <span style="width:14px;"></span>
+        <span>干湿球温差 ΔT =</span><b id="dtOut">—</b><span>℃</span>
+        <span style="color:var(--ink-soft);font-size:12.5px;" id="dtNote"></span>
+        <span class="src-tag manual" id="srcTag">手动输入</span>
       </div>
       <div class="inline-calc" style="margin-top:8px;background:#fbfdfb;border-style:solid;">
-        <span style="font-size:12.5px;color:var(--ink-soft);">当前判定阈值：</span>
-        <span id="thresholdInfo" style="font-size:12.5px;">弱 0.025 / 强 0.080</span>
+        <span style="font-size:12.5px;color:var(--ink-soft);">适宜窗口：</span>
+        <span style="font-size:12.5px;">ΔT 2 – 8 ℃；风速 0.8 – 2.8 m/s（依据 BOM / GRDC 施药规范）</span>
       </div>
     </div>
 
-    <!-- 药液工况 -->
     <div class="card">
-      <div class="card-title">三、药液工况（药型适配）</div>
+      <div class="card-title">四、药液工况（药型适配）</div>
       <div class="hint">不同剂型的粘度与表面张力差异显著，需按药型补偿雾化参数。</div>
       <div class="drug-grid" id="drugGrid">
-        <div class="drug on" data-key="乳油">
-          <div class="dn">乳油</div>
-          <div class="dd">低粘度，物性接近水</div>
-        </div>
-        <div class="drug" data-key="悬浮剂">
-          <div class="dn">悬浮剂</div>
-          <div class="dd">中高粘度，含颗粒易沉淀</div>
-        </div>
-        <div class="drug" data-key="生物制剂">
-          <div class="dn">生物制剂</div>
-          <div class="dd">含活体，对剪切敏感</div>
-        </div>
-        <div class="drug" data-key="矿物油">
-          <div class="dn">矿物油</div>
-          <div class="dd">低表面张力，易过度雾化</div>
-        </div>
+        <div class="drug on" data-key="乳油"><div class="dn">乳油</div><div class="dd">低粘度，物性接近水</div></div>
+        <div class="drug" data-key="悬浮剂"><div class="dn">悬浮剂</div><div class="dd">中高粘度，含颗粒易沉淀</div></div>
+        <div class="drug" data-key="生物制剂"><div class="dn">生物制剂</div><div class="dd">含活体，对剪切敏感</div></div>
+        <div class="drug" data-key="矿物油"><div class="dn">矿物油</div><div class="dd">低表面张力，易过度雾化</div></div>
       </div>
     </div>
 
-    <!-- 结果 -->
     <div class="result lv0" id="result">
       <div class="result-head">
         <span class="badge" id="lvCode">L0</span>
         <span class="verdict" id="verdict">待计算</span>
-        <span class="tag" id="levelTag">层结状态</span>
+        <span class="tag" id="levelTag">工况综合判定</span>
       </div>
       <div class="param-grid" id="paramGrid"></div>
       <div class="reason">
         <h4>决策依据</h4>
         <ul id="reasonList"></ul>
       </div>
+      <div id="noticeBox"></div>
     </div>
 
-    <!-- 操作 -->
     <div class="actions">
       <button class="btn-main" id="btnSave">保存本次记录</button>
       <button class="btn-ghost" id="btnPrint">打印作业单</button>
@@ -351,7 +300,6 @@
       <button class="btn-danger" id="btnClear">清空历史</button>
     </div>
 
-    <!-- 历史 -->
     <div class="card" id="historyCard">
       <div class="card-title">历史作业记录<span id="storageHint" style="font-size:12px;font-weight:400;color:var(--ink-soft);margin-left:10px;"></span></div>
       <div class="scroll">
@@ -359,11 +307,11 @@
           <thead>
             <tr>
               <th>时间</th><th>地点</th><th>平台</th><th>药型</th>
-              <th>风速</th><th>Γ</th><th>等级</th><th>粒径档</th><th>射角</th>
+              <th>T</th><th>RH</th><th>ΔT</th><th>风速</th><th>等级</th><th>粒径档</th>
             </tr>
           </thead>
           <tbody id="histBody">
-            <tr><td colspan="9" class="empty">暂无记录。填写参数后点击「保存本次记录」。</td></tr>
+            <tr><td colspan="10" class="empty">暂无记录。填写参数后点击「保存本次记录」。</td></tr>
           </tbody>
         </table>
       </div>
@@ -371,90 +319,59 @@
 
   </div>
 
-  <!-- ==================== 视图二：阈值标定 ==================== -->
-  <div class="view" id="view-calib">
+  <!-- ==================== 视图二：ΔT 速查图 ==================== -->
+  <div class="view" id="view-chart">
 
-    <!-- 当前阈值 -->
     <div class="card">
-      <div class="card-title">当前判定阈值</div>
-      <div class="stat-grid">
-        <div class="stat">
-          <div class="sk">弱逆温阈值 θ₁</div>
-          <div class="sv" id="curWeak">0.025</div>
-          <div class="su">℃/m</div>
-        </div>
-        <div class="stat">
-          <div class="sk">强逆温阈值 θ₂</div>
-          <div class="sv" id="curStrong">0.080</div>
-          <div class="su">℃/m</div>
-        </div>
-        <div class="stat">
-          <div class="sk">阈值来源</div>
-          <div class="sv" id="curSource" style="font-size:13px;">默认值</div>
-          <div class="su">未标定</div>
-        </div>
-      </div>
-      <div class="actions" style="margin-bottom:0;">
-        <button class="btn-ghost btn-sm" id="btnResetThresh">恢复默认阈值</button>
+      <div class="card-title">干湿球温差 ΔT 速查图</div>
+      <div class="hint">横轴气温、纵轴相对湿度。绿区为 ΔT 处于 2–8 ℃ 的适宜窗口。圆点为当前输入条件。</div>
+      <div id="chartWrap"></div>
+      <div class="legend">
+        <span><i style="background:#a8cee3"></i>ΔT &lt; 2 ℃　雾滴久悬，漂移风险高</span>
+        <span><i style="background:#8fc9a8"></i>2 – 8 ℃　适宜</span>
+        <span><i style="background:#e8c878"></i>8 – 10 ℃　偏干，谨慎</span>
+        <span><i style="background:#d89b6b"></i>&gt; 10 ℃　蒸发过快</span>
       </div>
     </div>
 
-    <!-- 数据导入 -->
     <div class="card">
-      <div class="card-title">一、导入实测观测数据</div>
-      <div class="hint">把野外连续观测的记录粘贴进来，系统会统计 Γ 的分布，据此给出建议阈值。</div>
-
-      <div class="fmt-box">数据格式（逗号、分号或制表符分隔，每行一条观测）：
-
-上点温度, 下点温度, 测温基线, 风速
-23.42, 23.38, 1.8, 3.2
-23.51, 23.39, 1.8, 0.8
-……
-
-说明：
-· 第 1 行可以是表头，系统会自动跳过
-· 若前面多一列时间（如 2026-12-12 03:20），系统按最后 4 列解析，不影响结果
-· 风速用于分组：≥3 m/s 视为充分混合的参照组，&lt;2 m/s 视为可能的逆温组
-· 建议至少 30 条、涵盖昼夜不同时段</div>
-
-      <textarea id="calibInput" placeholder="在此粘贴观测数据，或点击下方「选择文件」导入 CSV / TXT"></textarea>
-
-      <div class="file-row">
-        <input type="file" id="calibFile" accept=".csv,.txt,text/csv,text/plain">
-        <button class="btn-main btn-sm" id="btnCalibRun">开始标定</button>
-        <button class="btn-ghost btn-sm" id="btnCalibDemo">载入演示数据</button>
-        <button class="btn-ghost btn-sm" id="btnCalibClear">清空</button>
+      <div class="card-title">怎么用这张图</div>
+      <div style="font-size:13.5px;line-height:1.9;">
+        <p style="margin-bottom:10px;"><strong>① 现场查算。</strong>测出气温和相对湿度，在图上找到对应格子，格内数字就是 ΔT。落在绿区即可作业，落在两侧需调整参数或改时段。</p>
+        <p style="margin-bottom:10px;"><strong>② 选作业时段。</strong>同一片林地，清晨湿度高、ΔT 小；正午温度高、ΔT 大。把一天内的温湿度变化对到图上，就能看出哪几个时段落在绿区。</p>
+        <p style="margin-bottom:10px;"><strong>③ 与风速配合。</strong>ΔT 只管蒸发，漂移还要看风。ΔT 适宜但风速超过 4 m/s，仍需加粗雾滴或停喷。</p>
+        <p><strong>④ 与药型配合。</strong>生物制剂怕剪切、悬浮剂粘度高，即使 ΔT 适宜，也要按药型再调粒径与压力。</p>
       </div>
     </div>
 
-    <!-- 标定结果 -->
-    <div class="card" id="calibResultCard" style="display:none;">
-      <div class="card-title">二、标定结果</div>
-      <div id="calibWarn"></div>
-      <div class="stat-grid" id="calibStats"></div>
-      <div id="calibChartWrap"></div>
-      <div id="calibDiff" style="margin-top:14px;"></div>
-      <div class="actions" style="margin-top:16px;margin-bottom:0;">
-        <button class="btn-main" id="btnApplyThresh">应用建议阈值</button>
-        <button class="btn-ghost" id="btnKeepThresh">保持当前阈值</button>
-      </div>
+    <div class="card">
+      <div class="card-title">判据依据</div>
+      <div class="fmt-box">Delta T = 干球温度 − 湿球温度
+湿球温度由 Stull(2011) 近似式计算，输入为气温与相对湿度。
+
+推荐区间来源：
+· 澳大利亚气象局（BOM）农业施药指标：ΔT 理想 2–8，不超过 10
+· 澳大利亚谷物研究与发展公司（GRDC）施药手册 10.3 节：2–8 适宜，低于 2 或高于 10 谨慎
+· 新南威尔士州农业部、北领地政府、阿根廷 INTA 等同类规范一致
+
+风速区间来源：
+· GRDC：适宜风速 3–10 km/h（约 0.8–2.8 m/s）
+
+说明：ΔT 低于 2 ℃ 时空气接近饱和，雾滴蒸发慢、在空中存活时间长，漂移风险反而升高；
+ΔT 高于 10 ℃ 时蒸发过快，细雾滴可能在到达靶标前即蒸发。</div>
     </div>
 
-    <!-- 标定说明 -->
     <div class="card">
-      <div class="card-title">标定方法说明</div>
-      <div style="font-size:13.5px;line-height:1.8;">
-        <p style="margin-bottom:10px;"><strong>第一步：分离参照组。</strong>把风速 ≥ 3 m/s 的观测划为参照组。这一风速下垂直混合充分，理论上不应出现逆温，其 Γ 的波动反映的是传感器噪声与正常大气波动。</p>
-        <p style="margin-bottom:10px;"><strong>第二步：计算噪声本底。</strong>对参照组取均值与标准差，噪声上限 Γ<sub>noise</sub> = 均值 + 2σ。物理含义是：正常工况下 Γ 的波动范围上限，超出此范围即可判定为真实信号而非噪声。</p>
-        <p style="margin-bottom:10px;"><strong>第三步：定弱逆温阈值。</strong>取 θ₁ = max(0, Γ<sub>noise</sub>)。超过本底即进入警戒，对应 L1 级响应。</p>
-        <p style="margin-bottom:10px;"><strong>第四步：定强逆温阈值。</strong>在可能逆温组（风速 &lt; 2 m/s）中筛出 Γ &gt; θ₁ 的样本，取其上四分位数（75% 分位）作为 θ₂。含义是：只有最强的四分之一才算强逆温，对应 L3 禁喷。</p>
-        <p><strong>为什么这样定：</strong>阈值不是拍脑袋的经验值，而是从实测分布中提取的分位数。换一片林子、换一台传感器，重新观测一遍就能得到新的阈值，标定过程可复现、可存档。</p>
+      <div class="card-title">注意</div>
+      <div class="notice warn">
+        单点温湿度<b>无法判定地面逆温</b>。若出现「风速 &lt; 0.8 m/s、相对湿度 &gt; 80%、且处于清晨或傍晚」的组合，
+        系统会在作业规划页给出逆温风险提示，建议作业前另行研判。
       </div>
     </div>
 
   </div>
 
-  <footer>慧愈青峦 · 工况自适应施药方案辅助决策系统 V1.0　|　本工具输出仅供作业参考，实际施药请遵守当地农药安全使用规定</footer>
+  <footer>慧愈青峦 · 工况自适应施药方案辅助决策系统 V1.0　|　核心判定逻辑离线可用；获取天气数据需联网　|　本工具输出仅供作业参考，实际施药请遵守当地农药安全使用规定</footer>
 </div>
 
 <!-- ============ 打印用作业单 ============ -->
@@ -474,16 +391,17 @@
     </div>
 
     <div class="sheet-sec">
-      <h3>二、工况判定</h3>
+      <h3>二、气象工况</h3>
       <table>
-        <tr><th style="width:38%">项目</th><th>实测 / 判定值</th></tr>
-        <tr><td>风速</td><td><span id="sWind">—</span> m/s</td></tr>
-        <tr><td>上点温度 T_up</td><td><span id="sTUp">—</span> ℃</td></tr>
-        <tr><td>下点温度 T_down</td><td><span id="sTDown">—</span> ℃</td></tr>
-        <tr><td>测温基线 Δz</td><td><span id="sDz">—</span> m</td></tr>
-        <tr><td>垂直温度梯度 Γ</td><td><span id="sGamma">—</span> ℃/m</td></tr>
-        <tr><td>判定阈值</td><td><span id="sThresh">—</span></td></tr>
-        <tr><td>层结等级</td><td><strong><span id="sLevel">—</span></strong></td></tr>
+        <tr><th style="width:38%">项目</th><th>实测 / 计算值</th></tr>
+        <tr><td>气温 T</td><td><span id="sTemp">—</span> ℃</td></tr>
+        <tr><td>相对湿度 RH</td><td><span id="sRh">—</span> %</td></tr>
+        <tr><td>湿球温度 T<sub>w</sub></td><td><span id="sTw">—</span> ℃</td></tr>
+        <tr><td>干湿球温差 ΔT</td><td><strong><span id="sDt">—</span> ℃</strong></td></tr>
+        <tr><td>风速 v</td><td><span id="sWind">—</span> m/s</td></tr>
+        <tr><td>判定窗口</td><td>ΔT 2–8 ℃ ／ 风速 0.8–2.8 m/s</td></tr>
+        <tr><td>气象数据来源</td><td><span id="sSrc">—</span></td></tr>
+        <tr><td>工况等级</td><td><strong><span id="sLevel">—</span></strong></td></tr>
         <tr><td>作业判定</td><td><strong><span id="sVerdict">—</span></strong></td></tr>
       </table>
     </div>
@@ -513,105 +431,84 @@
 <script>
 /* =====================================================================
    慧愈青峦 · 工况自适应施药方案辅助决策系统 V1.0
-   模块：作业规划（工况判定 + 参数解算） / 阈值标定（数据驱动） / 本地存储
+   判据：Delta T（蒸发工况）× 风速（漂移工况） → 参数自适应
+   依据：BOM / GRDC 施药规范（ΔT 2–8 ℃，风速 0.8–2.8 m/s）
    ===================================================================== */
 
-/* ---------- 系统参数配置 ---------- */
 var CONFIG = {
   version: 'V1.0',
 
-  // 层结判定阈值默认值（单位 ℃/m），可由标定模块覆盖
-  defaultThreshold: {
-    weak: 0.025,
-    strong: 0.08
+  /* Delta T 阈值（国际标准，单位 ℃）*/
+  deltaT: {
+    low: 2,        // 低于 2：空气接近饱和，雾滴久悬
+    high: 8,       // 2–8：适宜
+    danger: 10     // 高于 10：蒸发过快
   },
 
-  // 风速分档（m/s）
+  /* 风速分档（m/s，GRDC 3–10 km/h ≈ 0.8–2.8 m/s）*/
   wind: {
-    low: 2.0,      // 低于此值视为缺少混合
-    ref: 3.0       // 高于此值视为参照组（充分混合）
+    calm: 0.8,     // 低于 0.8：静风
+    normal: 2.8,   // 0.8–2.8：适宜
+    strong: 4.0    // 高于 4：漂移不可控
   },
 
-  // 各层结等级对应的气象侧参数
+  /* 逆温风险提示阈值 */
+  inversion: {
+    windMax: 0.8,
+    rhMin: 80,
+    morningFrom: 5, morningTo: 9,
+    eveningFrom: 17, eveningTo: 21
+  },
+
+  /* 各等级的气象侧参数 */
   weather: {
-    L0: { offset: 0, angle: 45, flow: 100, label: '可正常作业', desc: '递减或中性层结，垂直混合充分' },
-    L1: { offset: 1, angle: 40, flow: 100, label: '谨慎作业',   desc: '弱逆温，垂直混合偏弱' },
-    L2: { offset: 2, angle: 35, flow: 90,  label: '限制作业',   desc: '中等逆温，雾滴滞留风险高' },
-    L3: { offset: 2, angle: 20, flow: 70,  label: '禁止高空喷洒', desc: '强逆温，雾滴易悬浮漂移' }
+    L0: { offset: 0, angle: 45, flow: 100, label: '可正常作业', desc: '蒸发与漂移均在适宜窗口' },
+    L1: { offset: 1, angle: 40, flow: 100, label: '谨慎作业', desc: '一项指标偏离适宜窗口' },
+    L2: { offset: 2, angle: 35, flow: 90,  label: '限制作业', desc: '蒸发或漂移显著不利' },
+    L3: { offset: 2, angle: 20, flow: 70,  label: '禁止作业', desc: '漂移风险不可控' }
   },
 
-  // 粒径档位定义
   sizeTier: {
     1: { name: '档位 1', um: 150, text: '约 150 μm（细雾）' },
     2: { name: '档位 2', um: 200, text: '约 200 μm（中雾）' },
     3: { name: '档位 3', um: 250, text: '约 250 μm（粗雾）' }
   },
 
-  // 基准机械参数（乳油、L0 工况下的取值）
-  base: {
-    pressure: 0.45,
-    bore: 1.00
-  },
+  base: { pressure: 0.45, bore: 1.00 },
 
-  // 药型参数补偿
   drug: {
-    '乳油': {
-      offset: 0, pressureFactor: 1.00, pressureCap: null,
-      boreFactor: 1.00, angleOffset: 0,
-      trait: '低粘度、表面张力中等',
-      note: '物性接近水，采用标准参数即可'
-    },
-    '悬浮剂': {
-      offset: -1, pressureFactor: 1.10, pressureCap: null,
-      boreFactor: 1.20, angleOffset: 0,
-      trait: '中高粘度、含固体颗粒',
-      note: '高粘度需增压致能，同时加大通径防止颗粒堵塞'
-    },
-    '生物制剂': {
-      offset: 1, pressureFactor: 1.00, pressureCap: 0.30,
-      boreFactor: 1.20, angleOffset: 0,
-      trait: '含活体、对剪切敏感',
-      note: '限制工作压力以保护菌体活性，改由加大通径实现粒径加粗'
-    },
-    '矿物油': {
-      offset: 1, pressureFactor: 0.90, pressureCap: null,
-      boreFactor: 1.00, angleOffset: -5,
-      trait: '低表面张力、粘度低',
-      note: '低表面张力易过度雾化，主动加粗雾滴并压低射角防漂移'
-    }
+    '乳油': { offset: 0, pressureFactor: 1.00, pressureCap: null, boreFactor: 1.00, angleOffset: 0,
+      trait: '低粘度、表面张力中等', note: '物性接近水，采用标准参数即可' },
+    '悬浮剂': { offset: -1, pressureFactor: 1.10, pressureCap: null, boreFactor: 1.20, angleOffset: 0,
+      trait: '中高粘度、含固体颗粒', note: '高粘度需增压致能，同时加大通径防止颗粒堵塞' },
+    '生物制剂': { offset: 1, pressureFactor: 1.00, pressureCap: 0.30, boreFactor: 1.20, angleOffset: 0,
+      trait: '含活体、对剪切敏感', note: '限制工作压力以保护菌体活性，改由加大通径实现粒径加粗' },
+    '矿物油': { offset: 1, pressureFactor: 0.90, pressureCap: null, boreFactor: 1.00, angleOffset: -5,
+      trait: '低表面张力、粘度低', note: '低表面张力易过度雾化，主动加粗雾滴并压低射角防漂移' }
   }
 };
 
 /* ---------- 本地存储 ---------- */
 var STORE_KEY = {
-  records: 'hyql_records_v1',
-  threshold: 'hyql_threshold_v1',
-  calibration: 'hyql_calibration_v1'
+  records: 'hyql2_records_v1',
+  meta: 'hyql2_meta_v1'
 };
 
 function storageReady() {
   try {
-    var k = '__hyql_probe__';
+    var k = '__hyql2_probe__';
     window.localStorage.setItem(k, '1');
     window.localStorage.removeItem(k);
     return true;
-  } catch (e) {
-    return false;
-  }
+  } catch (e) { return false; }
 }
-
 var HAS_STORAGE = storageReady();
 
 function storeSave(key, value) {
   if (!HAS_STORAGE) return false;
-  try {
-    window.localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch (e) {
-    return false;
-  }
+  try { window.localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch (e) { return false; }
 }
-
 function storeLoad(key, fallback) {
   if (!HAS_STORAGE) return fallback;
   try {
@@ -619,115 +516,365 @@ function storeLoad(key, fallback) {
     if (raw === null) return fallback;
     var v = JSON.parse(raw);
     return (v === null || v === undefined) ? fallback : v;
-  } catch (e) {
-    return fallback;
-  }
+  } catch (e) { return fallback; }
 }
-
 function storeRemove(key) {
   if (!HAS_STORAGE) return;
   try { window.localStorage.removeItem(key); } catch (e) {}
 }
 
-/* ---------- 运行时状态 ---------- */
-var state = {
-  drug: '乳油',
-  records: [],
-  thresholds: { weak: CONFIG.defaultThreshold.weak, strong: CONFIG.defaultThreshold.strong },
-  calibration: null,
-  calib: null,          // 最近一次标定结果（内存）
-  last: null
-};
+/* ---------- 状态 ---------- */
+var state = { drug: '乳油', records: [], last: null, src: 'manual', wxMeta: null };
 
-/* ---------- 工具函数 ---------- */
+/* ---------- 城市坐标表（337 个：直辖市 + 各地级行政区） ---------- */
+var CITY_GROUPS = [
+  ['北京', [
+    ['北京', 39.91, 116.41]]],
+  ['天津', [
+    ['天津', 39.09, 117.21]]],
+  ['上海', [
+    ['上海', 31.24, 121.48]]],
+  ['重庆', [
+    ['重庆', 29.57, 106.56]]],
+  ['河北', [
+    ['保定', 38.88, 115.47], ['唐山', 39.64, 118.19], ['廊坊', 39.54, 116.69],
+    ['张家口', 40.77, 114.89], ['承德', 40.96, 117.97], ['沧州', 38.31, 116.85],
+    ['石家庄', 38.05, 114.47], ['秦皇岛', 39.94, 119.61], ['衡水', 37.75, 115.68],
+    ['邢台', 37.08, 115.03], ['邯郸', 36.63, 114.55]]],
+  ['山西', [
+    ['临汾', 36.09, 111.53], ['吕梁', 37.52, 111.15], ['大同', 40.08, 113.31],
+    ['太原', 37.88, 112.56], ['忻州', 38.42, 112.74], ['晋中', 37.69, 112.76],
+    ['晋城', 35.50, 112.86], ['朔州', 39.34, 112.44], ['运城', 35.03, 111.01],
+    ['长治', 36.20, 113.12], ['阳泉', 37.86, 113.59]]],
+  ['辽宁', [
+    ['丹东', 40.01, 124.36], ['大连', 38.92, 121.62], ['抚顺', 41.89, 123.96],
+    ['朝阳', 41.58, 120.46], ['本溪', 41.49, 123.69], ['沈阳', 41.68, 123.47],
+    ['盘锦', 41.13, 122.08], ['营口', 40.67, 122.24], ['葫芦岛', 40.72, 120.84],
+    ['辽阳', 41.27, 123.24], ['铁岭', 42.23, 123.73], ['锦州', 41.10, 121.13],
+    ['阜新', 42.03, 121.68], ['鞍山', 41.12, 123.00]]],
+  ['吉林', [
+    ['吉林', 43.84, 126.56], ['四平', 43.17, 124.36], ['延边朝鲜族', 42.92, 129.48],
+    ['松原', 45.15, 124.83], ['白城', 45.63, 122.85], ['白山', 41.94, 126.43],
+    ['辽源', 42.89, 125.15], ['通化', 41.73, 125.95], ['长春', 43.82, 125.33]]],
+  ['黑龙江', [
+    ['七台河', 45.78, 131.01], ['伊春', 47.73, 128.85], ['佳木斯', 46.81, 130.33],
+    ['双鸭山', 46.65, 131.17], ['哈尔滨', 45.81, 126.54], ['大兴安岭', 50.42, 124.15],
+    ['大庆', 46.59, 125.11], ['牡丹江', 44.56, 129.64], ['绥化', 46.66, 126.98],
+    ['鸡西', 45.30, 130.98], ['鹤岗', 47.36, 130.30], ['黑河', 50.25, 127.54],
+    ['齐齐哈尔', 47.36, 123.92]]],
+  ['江苏', [
+    ['南京', 32.06, 118.80], ['南通', 31.99, 120.90], ['宿迁', 33.97, 118.28],
+    ['常州', 31.82, 119.98], ['徐州', 34.21, 117.29], ['扬州', 32.40, 119.42],
+    ['无锡', 31.50, 120.32], ['泰州', 32.46, 119.93], ['淮安', 33.62, 119.02],
+    ['盐城', 33.36, 120.17], ['苏州', 31.30, 120.59], ['连云港', 34.60, 119.23],
+    ['镇江', 32.19, 119.43]]],
+  ['浙江', [
+    ['丽水', 28.47, 119.93], ['台州', 28.66, 121.43], ['嘉兴', 30.75, 120.76],
+    ['宁波', 29.87, 121.63], ['杭州', 30.25, 120.22], ['温州', 28.00, 120.71],
+    ['湖州', 30.90, 120.09], ['绍兴', 30.04, 120.59], ['舟山', 29.99, 122.21],
+    ['衢州', 28.98, 118.87], ['金华', 29.08, 119.65]]],
+  ['安徽', [
+    ['亳州', 33.85, 115.78], ['六安', 31.74, 116.53], ['合肥', 31.83, 117.23],
+    ['安庆', 30.53, 117.06], ['宣城', 30.95, 118.77], ['宿州', 33.65, 116.97],
+    ['池州', 30.67, 117.50], ['淮北', 33.96, 116.80], ['淮南', 32.63, 117.01],
+    ['滁州', 32.26, 118.34], ['芜湖', 31.36, 118.44], ['蚌埠', 32.92, 117.40],
+    ['铜陵', 30.95, 117.82], ['阜阳', 32.90, 115.82], ['马鞍山', 31.68, 118.51],
+    ['黄山', 29.72, 118.35]]],
+  ['福建', [
+    ['三明', 26.27, 117.65], ['南平', 26.65, 118.18], ['厦门', 24.49, 118.10],
+    ['宁德', 26.67, 119.55], ['泉州', 24.88, 118.68], ['漳州', 24.52, 117.65],
+    ['福州', 26.08, 119.30], ['莆田', 25.46, 119.01], ['龙岩', 25.08, 117.02]]],
+  ['江西', [
+    ['上饶', 28.46, 117.95], ['九江', 29.71, 116.01], ['南昌', 28.69, 115.86],
+    ['吉安', 27.12, 115.00], ['宜春', 27.82, 114.42], ['抚州', 27.95, 116.36],
+    ['新余', 27.82, 114.92], ['景德镇', 29.27, 117.18], ['萍乡', 27.63, 113.86],
+    ['赣州', 25.84, 114.94], ['鹰潭', 28.27, 117.08]]],
+  ['山东', [
+    ['东营', 37.44, 118.68], ['临沂', 35.11, 118.36], ['威海', 37.52, 122.13],
+    ['德州', 37.44, 116.37], ['日照', 35.42, 119.53], ['枣庄', 34.82, 117.33],
+    ['泰安', 36.21, 117.09], ['济南', 36.66, 117.13], ['济宁', 35.42, 116.59],
+    ['淄博', 36.82, 118.06], ['滨州', 37.39, 117.98], ['潍坊', 36.71, 119.17],
+    ['烟台', 37.47, 121.45], ['聊城', 36.46, 115.99], ['菏泽', 35.24, 115.49],
+    ['青岛', 36.07, 120.39]]],
+  ['河南', [
+    ['三门峡', 34.78, 111.21], ['信阳', 32.15, 114.10], ['南阳', 33.00, 112.53],
+    ['周口', 33.63, 114.70], ['商丘', 34.42, 115.66], ['安阳', 36.11, 114.40],
+    ['平顶山', 33.77, 113.20], ['开封', 34.80, 114.31], ['新乡', 35.31, 113.93],
+    ['洛阳', 34.62, 112.46], ['漯河', 33.59, 114.02], ['濮阳', 35.77, 115.04],
+    ['焦作', 35.22, 113.25], ['许昌', 34.04, 113.86], ['郑州', 34.75, 113.63],
+    ['驻马店', 33.02, 114.03], ['鹤壁', 35.75, 114.30]]],
+  ['湖北', [
+    ['十堰', 32.64, 110.80], ['咸宁', 29.85, 114.33], ['孝感', 30.93, 113.92],
+    ['宜昌', 30.70, 111.29], ['恩施', 30.28, 109.49], ['武汉', 30.60, 114.31],
+    ['荆州', 30.34, 112.25], ['荆门', 31.04, 112.21], ['襄阳', 32.01, 112.13],
+    ['鄂州', 30.40, 114.90], ['随州', 31.70, 113.39], ['黄冈', 30.46, 114.88],
+    ['黄石', 30.21, 115.05]]],
+  ['湖南', [
+    ['娄底', 27.70, 112.00], ['岳阳', 29.36, 113.14], ['常德', 29.04, 111.71],
+    ['张家界', 29.12, 110.49], ['怀化', 27.58, 110.01], ['株洲', 27.83, 113.14],
+    ['永州', 26.43, 111.62], ['湘潭', 27.84, 112.95], ['湘西', 28.32, 109.75],
+    ['益阳', 28.56, 112.36], ['衡阳', 26.90, 112.58], ['邵阳', 27.25, 111.47],
+    ['郴州', 25.78, 113.02], ['长沙', 28.23, 112.95]]],
+  ['广东', [
+    ['东莞', 23.03, 113.76], ['中山', 22.52, 113.40], ['云浮', 22.92, 112.05],
+    ['佛山', 23.03, 113.13], ['广州', 23.14, 113.27], ['惠州', 23.12, 114.42],
+    ['揭阳', 23.56, 116.38], ['梅州', 24.29, 116.13], ['汕头', 23.36, 116.69],
+    ['汕尾', 22.79, 115.38], ['江门', 22.58, 113.09], ['河源', 23.75, 114.71],
+    ['深圳', 22.55, 114.06], ['清远', 23.69, 113.06], ['湛江', 21.28, 110.37],
+    ['潮州', 23.66, 116.63], ['珠海', 22.28, 113.58], ['肇庆', 23.05, 112.47],
+    ['茂名', 21.67, 110.93], ['阳江', 21.86, 111.99], ['韶关', 24.82, 113.60]]],
+  ['海南', [
+    ['三亚', 18.26, 109.52], ['三沙', 30.32, 112.26], ['儋州', 19.64, 109.17],
+    ['海口', 20.04, 110.33]]],
+  ['四川', [
+    ['乐山', 29.56, 103.77], ['内江', 29.59, 105.06], ['凉山', 27.89, 102.27],
+    ['南充', 30.84, 106.12], ['宜宾', 28.76, 104.65], ['巴中', 31.87, 106.75],
+    ['广元', 32.44, 105.85], ['广安', 30.46, 106.64], ['德阳', 31.13, 104.40],
+    ['成都', 30.66, 104.08], ['攀枝花', 26.59, 101.73], ['泸州', 28.88, 105.45],
+    ['甘孜', 30.06, 101.97], ['眉山', 30.08, 103.86], ['绵阳', 31.47, 104.69],
+    ['自贡', 29.35, 104.78], ['资阳', 30.13, 104.63], ['达州', 31.21, 107.47],
+    ['遂宁', 30.54, 105.60], ['阿坝', 32.91, 101.71], ['雅安', 30.02, 103.05]]],
+  ['贵州', [
+    ['六盘水', 26.60, 104.84], ['安顺', 26.26, 105.95], ['毕节', 27.29, 105.30],
+    ['贵阳', 26.65, 106.64], ['遵义', 27.73, 106.93], ['铜仁', 27.74, 109.20],
+    ['黔东南', 26.59, 107.99], ['黔南', 26.26, 107.53], ['黔西南', 27.01, 106.04]]],
+  ['云南', [
+    ['临沧', 23.89, 100.10], ['丽江', 26.86, 100.23], ['保山', 25.14, 99.18],
+    ['大理', 25.60, 100.24], ['德宏傣族', 24.44, 98.59], ['怒江', 25.82, 98.86],
+    ['文山壮族', 23.41, 104.22], ['昆明', 24.87, 102.85], ['昭通', 27.34, 103.72],
+    ['普洱', 22.83, 100.97], ['曲靖', 25.50, 103.80], ['楚雄', 25.05, 101.53],
+    ['玉溪', 24.36, 102.55], ['红河', 23.37, 102.43], ['西双版纳', 22.01, 100.80],
+    ['迪庆', 27.83, 99.71]]],
+  ['陕西', [
+    ['咸阳', 34.34, 108.72], ['商洛', 33.88, 109.92], ['安康', 32.69, 109.04],
+    ['宝鸡', 34.37, 107.24], ['延安', 36.59, 109.50], ['榆林', 38.29, 109.74],
+    ['汉中', 33.07, 107.03], ['渭南', 34.51, 109.52], ['西安', 34.35, 108.95],
+    ['铜川', 34.90, 108.95]]],
+  ['甘肃', [
+    ['临夏', 35.61, 103.25], ['兰州', 36.07, 103.84], ['嘉峪关', 39.78, 98.30],
+    ['天水', 34.59, 105.73], ['定西', 35.59, 104.63], ['平凉', 35.55, 106.67],
+    ['庆阳', 35.72, 107.65], ['张掖', 38.93, 100.46], ['武威', 37.93, 102.64],
+    ['甘南', 34.99, 102.92], ['白银', 36.55, 104.14], ['酒泉', 39.74, 98.50],
+    ['金昌', 38.53, 102.19], ['陇南', 33.41, 104.93]]],
+  ['青海', [
+    ['果洛', 34.48, 100.25], ['海东', 36.51, 102.11], ['海北', 36.96, 100.91],
+    ['海南', 36.29, 100.63], ['海西', 37.38, 97.38], ['玉树', 33.01, 97.01],
+    ['西宁', 36.62, 101.78], ['黄南', 35.53, 102.02]]],
+  ['内蒙古', [
+    ['乌兰察布', 41.00, 113.14], ['乌海', 39.66, 106.80], ['兴安', 46.09, 122.04],
+    ['包头', 40.66, 109.85], ['呼伦贝尔', 49.22, 119.77], ['呼和浩特', 40.85, 111.76],
+    ['巴彦淖尔', 40.75, 107.39], ['赤峰', 42.26, 118.90], ['通辽', 43.66, 122.25],
+    ['鄂尔多斯', 39.61, 109.79], ['锡林郭勒', 43.94, 116.05], ['阿拉善', 38.86, 105.74]]],
+  ['广西', [
+    ['北海', 21.49, 109.13], ['南宁', 22.82, 108.37], ['崇左', 22.38, 107.37],
+    ['来宾', 23.76, 109.23], ['柳州', 24.33, 109.43], ['桂林', 25.24, 110.20],
+    ['梧州', 23.48, 111.29], ['河池', 24.70, 108.09], ['玉林', 22.66, 110.19],
+    ['百色', 23.91, 106.62], ['贵港', 23.12, 109.61], ['贺州', 24.41, 111.57],
+    ['钦州', 21.99, 108.66], ['防城港', 21.69, 108.36]]],
+  ['西藏', [
+    ['山南', 29.24, 91.78], ['拉萨', 29.65, 91.12], ['日喀则', 29.28, 88.89],
+    ['昌都', 31.15, 97.18], ['林芝', 29.65, 94.37], ['那曲', 31.48, 92.06],
+    ['阿里', 32.51, 80.11]]],
+  ['宁夏', [
+    ['中卫', 37.51, 105.20], ['吴忠', 38.00, 106.21], ['固原', 36.02, 106.25],
+    ['石嘴山', 38.99, 106.39], ['银川', 38.49, 106.24]]],
+  ['新疆', [
+    ['乌鲁木齐', 43.83, 87.62], ['伊犁', 43.92, 81.33], ['克孜勒苏', 39.72, 76.17],
+    ['克拉玛依', 45.59, 84.90], ['博尔塔拉', 44.91, 82.07], ['吐鲁番', 42.96, 89.20],
+    ['和田', 37.12, 79.93], ['哈密', 42.83, 93.52], ['喀什', 39.48, 76.00],
+    ['塔城', 46.75, 82.99], ['巴音郭楞', 41.77, 86.15], ['昌吉', 44.02, 87.32],
+    ['阿克苏', 41.18, 80.27], ['阿勒泰', 47.85, 88.15]]]
+];
+/* ---------- 工具 ---------- */
 function $(id) { return document.getElementById(id); }
-
-function num(el, fallback) {
-  if (!el) return fallback;
+function num(el, fb) {
+  if (!el) return fb;
   var v = parseFloat(el.value);
-  return isNaN(v) ? fallback : v;
+  return isNaN(v) ? fb : v;
 }
-
 function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
-
-function fmt(v, digits) {
+function fmt(v, d) {
   if (v === null || v === undefined || isNaN(v)) return '—';
-  return Number(v).toFixed(digits);
+  return Number(v).toFixed(d);
 }
-
 function nowText() {
   var d = new Date();
   function p(n) { return n < 10 ? '0' + n : '' + n; }
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
          ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
 }
-
 function todayValue() {
   var d = new Date();
   function p(n) { return n < 10 ? '0' + n : '' + n; }
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
-
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
 }
 
-/* ---------- 统计工具 ---------- */
-function statMean(a) {
-  if (!a.length) return 0;
-  var s = 0;
-  for (var i = 0; i < a.length; i++) s += a[i];
-  return s / a.length;
+/* ---------- 天气服务（Open-Meteo，免密、支持跨域） ---------- */
+var WX_API = 'https://api.open-meteo.com/v1/forecast';
+var WIND_ALPHA = 0.25;   /* 幂律指数，林区取 0.25 */
+
+function windAt2m(v10) {
+  return v10 * Math.pow(2 / 10, WIND_ALPHA);
 }
 
-function statStd(a) {
-  if (a.length < 2) return 0;
-  var m = statMean(a), s = 0;
-  for (var i = 0; i < a.length; i++) s += (a[i] - m) * (a[i] - m);
-  return Math.sqrt(s / (a.length - 1));
+function setWxStatus(text, kind) {
+  var el = $('wxStatus');
+  if (!el) return;
+  el.className = 'wx-status' + (kind ? ' ' + kind : '');
+  el.innerHTML = text;
 }
 
-function statQuantile(a, q) {
-  if (!a.length) return 0;
-  var sorted = a.slice().sort(function (x, y) { return x - y; });
-  if (sorted.length === 1) return sorted[0];
-  var pos = (sorted.length - 1) * q;
-  var base = Math.floor(pos);
-  var rest = pos - base;
-  if (base + 1 < sorted.length) {
-    return sorted[base] + rest * (sorted[base + 1] - sorted[base]);
+function renderSrcTag() {
+  var el = $('srcTag');
+  if (!el) return;
+  if (state.src === 'model' && state.wxMeta) {
+    el.className = 'src-tag';
+    el.textContent = '气象服务预填';
+    el.title = state.wxMeta.label || '';
+  } else {
+    el.className = 'src-tag manual';
+    el.textContent = '手动输入';
+    el.title = '';
   }
-  return sorted[base];
 }
 
-/* ---------- 核心一：层结判定 ---------- */
-function calcGamma(tUp, tDown, dz) {
-  if (!dz || dz <= 0) return null;
-  return (tUp - tDown) / dz;
-}
-
-function currentThreshold() {
-  return state.thresholds || CONFIG.defaultThreshold;
-}
-
-function judgeLevel(gamma, wind, thresholds) {
-  if (gamma === null || gamma === undefined || isNaN(gamma)) return 'L0';
-  var t = thresholds || currentThreshold();
-
-  if (gamma > t.strong) return 'L3';
-  if (gamma > t.weak) return 'L2';
-  if (gamma > 0) {
-    return (wind < CONFIG.wind.low) ? 'L1' : 'L0';
+function buildCityOptions() {
+  var sel = $('cityPick');
+  if (!sel) return;
+  var html = '<option value="">— 请选择 —</option>';
+  for (var g = 0; g < CITY_GROUPS.length; g++) {
+    html += '<optgroup label="' + CITY_GROUPS[g][0] + '">';
+    var list = CITY_GROUPS[g][1];
+    for (var i = 0; i < list.length; i++) {
+      html += '<option value="' + list[i][1] + ',' + list[i][2] + '">' + list[i][0] + '</option>';
+    }
+    html += '</optgroup>';
   }
-  return 'L0';
+  sel.innerHTML = html;
 }
 
-/* ---------- 核心二：参数解算 ---------- */
-function solve(gamma, wind, drugKey) {
+function fetchWeather(lat, lon) {
+  if (!window.fetch) {
+    setWxStatus('当前浏览器不支持网络请求，请手动填写气象参数。', 'err');
+    return;
+  }
+  var url = WX_API + '?latitude=' + encodeURIComponent(lat) +
+            '&longitude=' + encodeURIComponent(lon) +
+            '&current=temperature_2m,relative_humidity_2m,wind_speed_10m' +
+            '&wind_speed_unit=ms&timezone=Asia%2FShanghai';
+  setWxStatus('正在获取…', '');
+  window.fetch(url, { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (j) {
+    var cur = (j && j.current) ? j.current : {};
+    var T = Number(cur.temperature_2m);
+    var RH = Number(cur.relative_humidity_2m);
+    var v10 = Number(cur.wind_speed_10m);
+    if (!isFinite(T) || !isFinite(RH) || !isFinite(v10)) throw new Error('返回数据不完整');
+    var v2 = windAt2m(v10);
+
+    $('temp').value = T.toFixed(1);
+    $('rh').value = Math.round(RH);
+    $('wind').value = v2.toFixed(2);
+    if (cur.time) {
+      var hh = parseInt(String(cur.time).slice(11, 13), 10);
+      if (isFinite(hh)) $('hour').value = hh;
+    }
+
+    state.src = 'model';
+    state.wxMeta = { label: 'Open-Meteo · ' + cur.time, time: cur.time, T: T, RH: RH, v10: v10, v2: v2 };
+
+    setWxStatus('已获取（' + (cur.time || '') + '）：气温 <b>' + T.toFixed(1) +
+      ' ℃</b>，相对湿度 <b>' + Math.round(RH) + ' %</b>，10 m 风速 ' + v10.toFixed(2) +
+      ' m/s，按幂律（α=0.25）折算 2 m 约 <b>' + v2.toFixed(2) + ' m/s</b>。' +
+      '<br><span style="opacity:.75;">数据为模型预报值，与林间实测可能有明显偏差，请以现场测量为准。</span>', 'ok');
+
+    renderSrcTag();
+    render();
+  }).catch(function (e) {
+    setWxStatus('获取失败：' + (e && e.message ? e.message : '网络不可用') +
+      '。<br>可直接手动填写下方三个参数；林区无信号时本工具仍可离线使用。', 'err');
+  });
+}
+
+function markManual() {
+  if (state.src === 'model') {
+    state.src = 'manual';
+    state.wxMeta = null;
+    setWxStatus('已改为手动输入（实测值），气象服务数据不再参与判定。', 'ok');
+    renderSrcTag();
+  }
+}
+
+function useGeolocation() {
+  if (!navigator.geolocation) {
+    setWxStatus('当前环境不支持定位，请手动选择城市或填写经纬度。', 'err');
+    return;
+  }
+  setWxStatus('正在定位…', '');
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    var la = pos.coords.latitude, lo = pos.coords.longitude;
+    $('lat').value = la.toFixed(2);
+    $('lon').value = lo.toFixed(2);
+    fetchWeather(la, lo);
+  }, function (err) {
+    setWxStatus('定位失败：' + (err && err.message ? err.message : '未授权') +
+      '。<br>可手动选择城市或填写经纬度。', 'err');
+  }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+}
+
+/* ---------- 核心一：湿球温度（Stull 2011 近似） ---------- */
+function calcWetBulb(T, RH) {
+  var rh = clamp(RH, 1, 100);
+  return T * Math.atan(0.151977 * Math.sqrt(rh + 8.313659))
+       + Math.atan(T + rh)
+       - Math.atan(rh - 1.676331)
+       + 0.00391838 * Math.pow(rh, 1.5) * Math.atan(0.023101 * rh)
+       - 4.686035;
+}
+
+function calcDeltaT(T, RH) {
+  return T - calcWetBulb(T, RH);
+}
+
+/* ---------- 核心二：双轴判定 ---------- */
+function deltaTLevel(dt) {
+  if (dt < CONFIG.deltaT.low) return 1;      // 偏湿
+  if (dt <= CONFIG.deltaT.high) return 0;    // 适宜
+  if (dt <= CONFIG.deltaT.danger) return 1;  // 偏干
+  return 2;                                  // 过干
+}
+
+function windLevel(v) {
+  if (v < CONFIG.wind.calm) return 1;        // 静风
+  if (v <= CONFIG.wind.normal) return 0;     // 适宜
+  if (v <= CONFIG.wind.strong) return 2;     // 偏大
+  return 3;                                  // 危险
+}
+
+function judgeLevel(dt, v) {
+  var lv = Math.max(deltaTLevel(dt), windLevel(v));
+  return ['L0', 'L1', 'L2', 'L3'][lv];
+}
+
+/* 逆温风险提示（仅提示，不参与判定）*/
+function inversionRisk(v, RH, hour) {
+  var I = CONFIG.inversion;
+  var morning = (hour >= I.morningFrom && hour < I.morningTo);
+  var evening = (hour >= I.eveningFrom && hour < I.eveningTo);
+  return (v < I.windMax) && (RH > I.rhMin) && (morning || evening);
+}
+
+/* ---------- 核心三：参数解算 ---------- */
+function solve(dt, v, drugKey) {
   var drug = CONFIG.drug[drugKey];
-  var level = judgeLevel(gamma, wind);
+  var level = judgeLevel(dt, v);
   var weather = CONFIG.weather[level];
 
   var offset = Math.max(weather.offset, drug.offset);
@@ -741,301 +888,121 @@ function solve(gamma, wind, drugKey) {
     pressure = drug.pressureCap;
     pressureCapped = true;
   }
-
   var bore = CONFIG.base.bore * drug.boreFactor;
 
   return {
-    level: level,
-    levelDesc: weather.desc,
-    levelLabel: weather.label,
+    level: level, levelDesc: weather.desc, levelLabel: weather.label,
     banned: level === 'L3',
-    tier: tier,
-    tierName: CONFIG.sizeTier[tier].text,
-    tierUm: CONFIG.sizeTier[tier].um,
-    angle: angle,
-    flow: flow,
-    pressure: pressure,
-    pressureCapped: pressureCapped,
-    bore: bore,
-    drugKey: drugKey,
-    wind: wind,
-    gamma: gamma
+    tier: tier, tierName: CONFIG.sizeTier[tier].text, tierUm: CONFIG.sizeTier[tier].um,
+    angle: angle, flow: flow, pressure: pressure, pressureCapped: pressureCapped, bore: bore,
+    drugKey: drugKey, dt: dt, wind: v
   };
 }
 
-/* ---------- 核心三：生成决策说明 ---------- */
+/* ---------- 核心四：决策说明 ---------- */
 function explain(r) {
   var list = [];
   var drug = CONFIG.drug[r.drugKey];
-  var t = currentThreshold();
+  var Th = CONFIG.deltaT;
 
-  if (r.level === 'L0') {
-    list.push('垂直温度梯度为 ' + fmt(r.gamma, 4) + ' ℃/m，大气处于递减或中性层结，垂直方向混合充分，雾滴可以正常沉降。');
-  } else if (r.level === 'L1') {
-    list.push('垂直温度梯度为 ' + fmt(r.gamma, 4) + ' ℃/m，超过弱逆温阈值 ' + fmt(t.weak, 4) +
-      ' ℃/m，且风速低于 ' + CONFIG.wind.low + ' m/s，缺少湍流扰动，雾滴沉降偏慢。');
-  } else if (r.level === 'L2') {
-    list.push('垂直温度梯度为 ' + fmt(r.gamma, 4) + ' ℃/m，进入中等逆温区间（' + fmt(t.weak, 4) +
-      ' ~ ' + fmt(t.strong, 4) + ' ℃/m），雾滴易悬浮滞留，需加粗雾滴并压低射角。');
+  /* ΔT 侧 */
+  if (r.dt < Th.low) {
+    list.push('干湿球温差 ΔT = ' + fmt(r.dt, 2) + ' ℃，低于适宜下限 ' + Th.low +
+      ' ℃。空气接近饱和，雾滴蒸发缓慢、在空中存活时间延长，漂移风险升高，药液也易在叶面流淌流失。');
+  } else if (r.dt <= Th.high) {
+    list.push('干湿球温差 ΔT = ' + fmt(r.dt, 2) + ' ℃，处于 ' + Th.low + '–' + Th.high +
+      ' ℃ 的适宜蒸发窗口，雾滴在到达靶标前既不会过度蒸发，也不会长时间悬浮。');
+  } else if (r.dt <= Th.danger) {
+    list.push('干湿球温差 ΔT = ' + fmt(r.dt, 2) + ' ℃，处于 ' + Th.high + '–' + Th.danger +
+      ' ℃ 的偏干区间，蒸发偏快，需适当加粗雾滴。');
   } else {
-    list.push('垂直温度梯度为 ' + fmt(r.gamma, 4) + ' ℃/m，超过 ' + fmt(t.strong, 4) +
-      ' ℃/m 的强逆温阈值，近地层形成稳定“盖子”，雾滴长时间悬停并可能远距离漂移。');
+    list.push('干湿球温差 ΔT = ' + fmt(r.dt, 2) + ' ℃，超过 ' + Th.danger +
+      ' ℃。蒸发过快，细雾滴可能在到达靶标前即蒸发，应加粗雾滴、缩短射程，禁止使用超细雾。');
   }
 
+  /* 风速侧 */
+  var W = CONFIG.wind;
+  if (r.wind < W.calm) {
+    list.push('风速 ' + fmt(r.wind, 1) + ' m/s，低于 ' + W.calm +
+      ' m/s，属静风条件，缺少水平输送与稀释，雾滴易长时间滞留。');
+  } else if (r.wind <= W.normal) {
+    list.push('风速 ' + fmt(r.wind, 1) + ' m/s，处于 ' + W.calm + '–' + W.normal +
+      ' m/s 的适宜区间，水平输送适度，有利于雾滴沉降到靶标。');
+  } else if (r.wind <= W.strong) {
+    list.push('风速 ' + fmt(r.wind, 1) + ' m/s，超过适宜上限 ' + W.normal +
+      ' m/s，漂移风险上升，需加粗雾滴并压低射角。');
+  } else {
+    list.push('风速 ' + fmt(r.wind, 1) + ' m/s，超过 ' + W.strong +
+      ' m/s，漂移距离不可控，判定为禁止作业。');
+  }
+
+  /* 药型 */
   list.push(r.drugKey + '的物性特征为' + drug.trait + '，' + drug.note + '。');
 
+  /* 冲突裁决 */
   if (r.level !== 'L0' && drug.offset < CONFIG.weather[r.level].offset) {
     list.push('气象侧要求加粗至 ' + CONFIG.weather[r.level].offset + ' 档，药型侧要求 ' +
       (drug.offset >= 0 ? '+' + drug.offset : drug.offset) + ' 档，两者方向相反；' +
-      '按“防漂移优先于覆盖”的原则，取更保守的 ' + CONFIG.weather[r.level].offset + ' 档，' +
-      '覆盖不足通过提高喷洒流量补偿。');
+      '按“防漂移优先于覆盖”的原则，取更保守的 ' + CONFIG.weather[r.level].offset +
+      ' 档，覆盖不足通过提高喷洒流量补偿。');
   } else if (drug.offset > CONFIG.weather[r.level].offset) {
     list.push('药型侧要求加粗至 ' + drug.offset + ' 档，高于气象侧所需的 ' +
       CONFIG.weather[r.level].offset + ' 档，按更保守一侧取 ' + drug.offset + ' 档。');
   }
 
+  /* 压力受限 */
   if (r.pressureCapped) {
     var conflict = (r.level !== 'L0') ? '气象侧要求加粗雾滴，常规做法是提高工作压力；' : '';
-    list.push(conflict + '但' + r.drugKey + '对剪切敏感，压力不得超过 ' +
-      fmt(drug.pressureCap, 2) + ' MPa，构成压力冲突。处理方式：维持压力上限不变，' +
-      '改由增大喷头通径（' + fmt(r.bore, 2) + ' mm）实现加粗，不突破压力约束。');
+    list.push(conflict + '但' + r.drugKey + '对剪切敏感，压力不得超过 ' + fmt(drug.pressureCap, 2) +
+      ' MPa，构成压力冲突。处理方式：维持压力上限不变，改由增大喷头通径（' + fmt(r.bore, 2) +
+      ' mm）实现加粗，不突破压力约束。');
   }
 
   if (r.banned) {
-    list.push('当前工况判定为禁止高空喷洒。如确需作业，仅允许贴地定向点喷，并在作业记录中注明原因。');
+    list.push('当前工况判定为禁止作业。如确需作业，仅允许贴地定向点喷，并在作业记录中注明原因。');
   }
 
   return list;
 }
 
-/* ---------- 核心四：观测数据解析 ---------- */
-function parseObservations(text) {
-  var result = { samples: [], skipped: 0, errors: [] };
-  if (!text) return result;
-
-  var lines = String(text).split(/\r?\n/);
-  for (var i = 0; i < lines.length; i++) {
-    var line = lines[i].trim();
-    if (!line) continue;
-
-    var parts = line.split(/[,;\t]/);
-    if (parts.length < 4) { result.skipped++; continue; }
-
-    // 取最后 4 列作为 上点温度、下点温度、基线、风速
-    var n = parts.length;
-    var tUp = parseFloat(parts[n - 4]);
-    var tDown = parseFloat(parts[n - 3]);
-    var dz = parseFloat(parts[n - 2]);
-    var wind = parseFloat(parts[n - 1]);
-
-    if (isNaN(tUp) || isNaN(tDown) || isNaN(dz) || isNaN(wind)) {
-      result.skipped++;   // 表头或非数字行
-      continue;
-    }
-    if (dz <= 0) { result.errors.push('第 ' + (i + 1) + ' 行基线不合法：' + parts[n - 2]); continue; }
-    if (wind < 0) { result.errors.push('第 ' + (i + 1) + ' 行风速为负：' + parts[n - 1]); continue; }
-
-    result.samples.push({ tUp: tUp, tDown: tDown, dz: dz, wind: wind, line: i + 1 });
-  }
-  return result;
-}
-
-/* ---------- 核心五：阈值标定 ---------- */
-function runCalibration(samples) {
-  var out = {
-    ok: false,
-    n: samples.length,
-    gammas: [],
-    refCount: 0,
-    candCount: 0,
-    noise: null,
-    suggestWeak: null,
-    suggestStrong: null,
-    warnings: [],
-    reason: ''
-  };
-
-  if (!samples || samples.length === 0) {
-    out.warnings.push('没有可用的观测样本。');
-    return out;
-  }
-
-  var all = [];
-  var ref = [];
-  var cand = [];
-
-  for (var i = 0; i < samples.length; i++) {
-    var s = samples[i];
-    var g = (s.tUp - s.tDown) / s.dz;
-    all.push(g);
-    if (s.wind >= CONFIG.wind.ref) ref.push(g);
-    if (s.wind < CONFIG.wind.low) cand.push(g);
-  }
-
-  out.gammas = all;
-  out.refCount = ref.length;
-  out.candCount = cand.length;
-
-  // 第一步：噪声本底
-  var noise;
-  if (ref.length >= 10) {
-    var mu = statMean(ref);
-    var sd = statStd(ref);
-    noise = mu + 2 * sd;
-    out.noise = noise;
-    out.reason = '参照组（风速≥' + CONFIG.wind.ref + ' m/s）共 ' + ref.length +
-                 ' 条，均值 ' + fmt(mu, 4) + '，标准差 ' + fmt(sd, 4) + '，噪声上限取 均值+2σ = ' + fmt(noise, 4) + '。';
-  } else if (ref.length > 0) {
-    noise = statQuantile(ref, 0.9);
-    out.noise = noise;
-    out.warnings.push('参照组样本偏少（仅 ' + ref.length + ' 条，建议 ≥10 条），已改用 90% 分位数估计噪声上限，结果仅供参考。');
-    out.reason = '参照组仅 ' + ref.length + ' 条，改取 90% 分位数 ' + fmt(noise, 4) + ' 作为噪声上限。';
-  } else {
-    // 退路：用全部样本中位数附近估计
-    noise = Math.max(0, statQuantile(all, 0.5));
-    out.noise = noise;
-    out.warnings.push('未找到风速≥' + CONFIG.wind.ref + ' m/s 的参照样本，已退化为全样本中位数估计，建议补充高风速时段观测后重新标定。');
-    out.reason = '无参照组，退化取全样本中位数 ' + fmt(noise, 4) + ' 作为噪声上限。';
-  }
-
-  // 第二步：弱逆温阈值
-  var weak = Math.max(0, noise);
-
-  // 第三步：强逆温阈值
-  var active = [];
-  for (var j = 0; j < cand.length; j++) {
-    if (cand[j] > weak) active.push(cand[j]);
-  }
-  if (active.length < 4) {
-    for (var k = 0; k < all.length; k++) {
-      if (all[k] > weak) active.push(all[k]);
-    }
-    if (active.length > 0) {
-      out.warnings.push('可能逆温组中超过 θ₁ 的样本不足，已改用全部超过 θ₁ 的样本估计 θ₂。');
-    }
-  }
-
-  var strong;
-  if (active.length > 0) {
-    strong = statQuantile(active, 0.75);
-  } else {
-    strong = weak * 2 + 0.01;
-    out.warnings.push('观测数据中没有超过弱逆温阈值的样本，强逆温阈值按经验外推给出，不具备统计意义。');
-  }
-
-  if (strong <= weak) strong = weak * 2 + 0.01;
-  if (strong - weak < 0.01) strong = weak + 0.01;
-
-  out.suggestWeak = weak;
-  out.suggestStrong = strong;
-  out.activeCount = active.length;
-  out.ok = true;
-  return out;
-}
-
-/* ---------- 直方图（纯 SVG，零依赖） ---------- */
-function buildHistogramSVG(values, marks) {
-  if (!values || !values.length) return '';
-
-  var W = 720, H = 260, PL = 48, PR = 16, PT = 22, PB = 46;
-  var cw = W - PL - PR, ch = H - PT - PB;
-
-  var min = values[0], max = values[0];
-  for (var i = 1; i < values.length; i++) {
-    if (values[i] < min) min = values[i];
-    if (values[i] > max) max = values[i];
-  }
-  for (var m = 0; m < marks.length; m++) {
-    if (marks[m].value < min) min = marks[m].value;
-    if (marks[m].value > max) max = marks[m].value;
-  }
-  if (max - min < 1e-6) { max = min + 0.02; }
-  var pad = (max - min) * 0.06;
-  min -= pad; max += pad;
-
-  var nBins = 14;
-  var bw = (max - min) / nBins;
-  var bins = [];
-  for (var b = 0; b < nBins; b++) bins.push(0);
-  for (var v = 0; v < values.length; v++) {
-    var idx = Math.floor((values[v] - min) / bw);
-    if (idx < 0) idx = 0;
-    if (idx >= nBins) idx = nBins - 1;
-    bins[idx]++;
-  }
-  var maxCount = 0;
-  for (var c = 0; c < nBins; c++) if (bins[c] > maxCount) maxCount = bins[c];
-  if (maxCount === 0) maxCount = 1;
-
-  var out = [];
-  out.push('<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img">');
-  out.push('<line x1="' + PL + '" y1="' + PT + '" x2="' + PL + '" y2="' + (PT + ch) + '" stroke="#c9d6ce"/>');
-  out.push('<line x1="' + PL + '" y1="' + (PT + ch) + '" x2="' + (PL + cw) + '" y2="' + (PT + ch) + '" stroke="#c9d6ce"/>');
-
-  for (var i2 = 0; i2 < nBins; i2++) {
-    var bx = PL + (i2 / nBins) * cw;
-    var bwid = cw / nBins - 1.5;
-    var bh = (bins[i2] / maxCount) * ch;
-    var by = PT + ch - bh;
-    out.push('<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bwid.toFixed(1) +
-             '" height="' + bh.toFixed(1) + '" fill="#8fc9a8" rx="1"/>');
-  }
-
-  for (var mk = 0; mk < marks.length; mk++) {
-    var mv = marks[mk].value;
-    var mx = PL + ((mv - min) / (max - min)) * cw;
-    if (mx < PL || mx > PL + cw) continue;
-    out.push('<line x1="' + mx.toFixed(1) + '" y1="' + PT + '" x2="' + mx.toFixed(1) + '" y2="' + (PT + ch) +
-             '" stroke="' + marks[mk].color + '" stroke-width="1.6" stroke-dasharray="5 3"/>');
-    out.push('<text x="' + mx.toFixed(1) + '" y="' + (PT - 6) + '" text-anchor="middle" fill="' +
-             marks[mk].color + '" font-size="10" font-weight="bold">' + marks[mk].label + '</text>');
-  }
-
-  for (var t = 0; t <= 4; t++) {
-    var tv = min + (max - min) * t / 4;
-    var tx = PL + cw * t / 4;
-    out.push('<text x="' + tx.toFixed(1) + '" y="' + (PT + ch + 16) + '" text-anchor="middle">' + tv.toFixed(3) + '</text>');
-  }
-  out.push('<text x="' + (PL - 8) + '" y="' + (PT + 4) + '" text-anchor="end">' + maxCount + '</text>');
-  out.push('<text x="' + (PL - 8) + '" y="' + (PT + ch) + '" text-anchor="end">0</text>');
-  out.push('<text x="' + (PL + cw / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11">垂直温度梯度 Γ（℃/m）</text>');
-  out.push('</svg>');
-  return out.join('');
-}
-
 /* ---------- 渲染：作业规划 ---------- */
 function render() {
-  var tUp = num($('tUp'), 0);
-  var tDown = num($('tDown'), 0);
-  var dz = num($('dz'), 1.8);
-  var wind = num($('wind'), 0);
+  var T = num($('temp'), null);
+  var RH = num($('rh'), null);
+  var v = num($('wind'), null);
+  var hour = num($('hour'), new Date().getHours());
 
-  var gamma = calcGamma(tUp, tDown, dz);
-
-  $('gammaOut').textContent = fmt(gamma, 4);
-  var note = '';
-  if (gamma === null) note = '（基线无效）';
-  else if (gamma > currentThreshold().strong) note = '强逆温';
-  else if (gamma > currentThreshold().weak) note = '中等逆温';
-  else if (gamma > 0) note = '弱逆温';
-  else note = '正常递减 / 中性';
-  $('gammaNote').textContent = note;
-
-  renderThresholdInfo();
-
-  if (gamma === null) {
+  if (T === null || RH === null || v === null) {
+    $('twOut').textContent = '—';
+    $('dtOut').textContent = '—';
+    $('dtNote').textContent = '';
     $('result').className = 'result lv0';
-    $('verdict').textContent = '参数无效';
+    $('verdict').textContent = '参数不完整';
+    $('paramGrid').innerHTML = '';
+    $('reasonList').innerHTML = '';
+    $('noticeBox').innerHTML = '';
     return;
   }
 
-  var r = solve(gamma, wind, state.drug);
-  state.last = r;
+  var tw = calcWetBulb(T, RH);
+  var dt = calcDeltaT(T, RH);
 
-  var lvClass = 'lv' + r.level.charAt(1);
-  $('result').className = 'result ' + lvClass;
+  $('twOut').textContent = fmt(tw, 2);
+  $('dtOut').textContent = fmt(dt, 2);
+
+  var note = '';
+  if (dt < CONFIG.deltaT.low) note = '偏湿（雾滴久悬）';
+  else if (dt <= CONFIG.deltaT.high) note = '适宜窗口';
+  else if (dt <= CONFIG.deltaT.danger) note = '偏干';
+  else note = '过干（蒸发过快）';
+  $('dtNote').textContent = note;
+
+  var r = solve(dt, v, state.drug);
+  state.last = { r: r, T: T, RH: RH, v: v, hour: hour, tw: tw, dt: dt };
+
+  $('result').className = 'result lv' + r.level.charAt(1);
   $('lvCode').textContent = r.level;
-  $('verdict').textContent = r.banned ? '禁止高空喷洒' : r.levelLabel;
+  $('verdict').textContent = r.banned ? '禁止作业' : r.levelLabel;
   $('levelTag').textContent = r.levelDesc;
 
   var params = [
@@ -1054,31 +1021,104 @@ function render() {
   $('paramGrid').innerHTML = html;
 
   var reasons = explain(r);
-  var rHtml = '';
-  for (var j = 0; j < reasons.length; j++) rHtml += '<li>' + reasons[j] + '</li>';
-  $('reasonList').innerHTML = rHtml;
-}
+  var rh2 = '';
+  for (var j = 0; j < reasons.length; j++) rh2 += '<li>' + reasons[j] + '</li>';
+  $('reasonList').innerHTML = rh2;
 
-function renderThresholdInfo() {
-  var t = currentThreshold();
-  var el = $('thresholdInfo');
-  if (el) {
-    var src = '';
-    if (state.calibration && state.calibration.applied) {
-      src = '（来源：' + state.calibration.date + ' 标定，样本 ' + state.calibration.n + ' 条）';
-    } else {
-      src = '（来源：默认值，未经标定）';
-    }
-    el.textContent = '弱 ' + fmt(t.weak, 4) + ' / 强 ' + fmt(t.strong, 4) + ' ' + src;
+  /* 逆温提示 */
+  var box = '';
+  if (inversionRisk(v, RH, hour)) {
+    box = '<div class="notice warn"><strong>逆温风险提示：</strong>当前风速 ' + fmt(v, 1) +
+      ' m/s（&lt; 0.8）、相对湿度 ' + fmt(RH, 0) + '%（&gt; 80），且处于清晨或傍晚时段，' +
+      '符合地面逆温的多发条件。单点温湿度无法直接判定垂直层结，建议作业前另行研判（如观察烟雾走向），' +
+      '或推迟至日出后、气温回升后再作业。</div>';
+  } else {
+    box = '<div class="notice">单点温湿度<b>不构成逆温判定依据</b>。系统仅在“静风 + 高湿 + 清晨或傍晚”三种条件同时出现时给出风险提示，不作为禁喷判据。</div>';
   }
+  $('noticeBox').innerHTML = box;
+
+  renderChart(T, RH);
 }
 
-/* ---------- 渲染：历史记录 ---------- */
+/* ---------- 渲染：ΔT 速查图 ---------- */
+function buildChartSVG(markT, markRH) {
+  var temps = [];
+  for (var t = 5; t <= 35; t += 2.5) temps.push(t);
+  var rhs = [20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+  var W = 980, H = 600, PL = 78, PR = 30, PT = 34, PB = 92;
+  var cw = W - PL - PR, ch = H - PT - PB;
+  var cols = temps.length, rows = rhs.length;
+  var cwid = cw / cols, chei = ch / rows;
+
+  function bandColor(dt) {
+    if (dt < 2) return '#a8cee3';
+    if (dt <= 8) return '#8fc9a8';
+    if (dt <= 10) return '#e8c878';
+    return '#d89b6b';
+  }
+
+  var out = [];
+  out.push('<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img">');
+
+  /* 网格与数值 */
+  for (var ri = 0; ri < rows; ri++) {
+    for (var ci = 0; ci < cols; ci++) {
+      var dtv = calcDeltaT(temps[ci], rhs[ri]);
+      var x = PL + ci * cwid;
+      var y = PT + (rows - 1 - ri) * chei;
+      out.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (cwid - 1).toFixed(1) +
+               '" height="' + (chei - 1).toFixed(1) + '" fill="' + bandColor(dtv) + '" stroke="#ffffff" stroke-width="1"/>');
+      out.push('<text x="' + (x + cwid / 2).toFixed(1) + '" y="' + (y + chei / 2 + 4).toFixed(1) +
+               '" text-anchor="middle" font-size="11" fill="#25402f">' + dtv.toFixed(1) + '</text>');
+    }
+  }
+
+  /* 轴标签 */
+  for (var ci2 = 0; ci2 < cols; ci2++) {
+    out.push('<text x="' + (PL + ci2 * cwid + cwid / 2).toFixed(1) + '" y="' + (PT + ch + 20) +
+             '" text-anchor="middle" font-size="12" fill="#5a6b62">' + temps[ci2] + '</text>');
+  }
+  for (var ri2 = 0; ri2 < rows; ri2++) {
+    out.push('<text x="' + (PL - 10) + '" y="' + (PT + (rows - 1 - ri2) * chei + chei / 2 + 4) +
+             '" text-anchor="end" font-size="12" fill="#5a6b62">' + rhs[ri2] + '</text>');
+  }
+  out.push('<text x="' + (PL + cw / 2) + '" y="' + (H - 46) + '" text-anchor="middle" font-size="13" fill="#3f5247">气温 T（℃）</text>');
+  out.push('<text x="' + (PL - 10) + '" y="' + (PT - 12) + '" text-anchor="end" font-size="12" fill="#3f5247">湿度 %</text>');
+
+  /* 当前点 */
+  if (markT !== null && markRH !== null &&
+      markT >= temps[0] && markT <= temps[cols - 1] && markRH >= rhs[0] && markRH <= rhs[rows - 1]) {
+    var mx = PL + ((markT - temps[0]) / (temps[cols - 1] - temps[0])) * cw;
+    var my = PT + (1 - (markRH - rhs[0]) / (rhs[rows - 1] - rhs[0])) * ch;
+    out.push('<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="9" fill="none" stroke="#b03a2e" stroke-width="3.5"/>');
+    out.push('<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="3" fill="#b03a2e"/>');
+    out.push('<text x="' + (mx + 14).toFixed(1) + '" y="' + (my - 10).toFixed(1) +
+             '" font-size="12" font-weight="bold" fill="#b03a2e">当前条件</text>');
+  }
+
+  /* 边框 */
+  out.push('<rect x="' + PL + '" y="' + PT + '" width="' + cw + '" height="' + ch +
+           '" fill="none" stroke="#c9d6ce" stroke-width="2"/>');
+  out.push('</svg>');
+  return out.join('');
+}
+
+function renderChart(markT, markRH) {
+  var el = $('chartWrap');
+  if (!el) return;
+  el.innerHTML = buildChartSVG(
+    (markT === null || markT === undefined) ? null : markT,
+    (markRH === null || markRH === undefined) ? null : markRH
+  );
+}
+
+/* ---------- 历史记录 ---------- */
 function renderHistory() {
   var body = $('histBody');
   if (!body) return;
   if (state.records.length === 0) {
-    body.innerHTML = '<tr><td colspan="9" class="empty">暂无记录。填写参数后点击「保存本次记录」。</td></tr>';
+    body.innerHTML = '<tr><td colspan="10" class="empty">暂无记录。填写参数后点击「保存本次记录」。</td></tr>';
     return;
   }
   var html = '';
@@ -1089,11 +1129,12 @@ function renderHistory() {
       '<td>' + escapeHtml(x.site) + '</td>' +
       '<td>' + escapeHtml(x.platform) + '</td>' +
       '<td>' + escapeHtml(x.drug) + '</td>' +
-      '<td>' + fmt(x.wind, 1) + ' m/s</td>' +
-      '<td>' + fmt(x.gamma, 4) + '</td>' +
+      '<td>' + fmt(x.T, 1) + '</td>' +
+      '<td>' + fmt(x.RH, 0) + '</td>' +
+      '<td>' + fmt(x.dt, 2) + '</td>' +
+      '<td>' + fmt(x.wind, 1) + '</td>' +
       '<td><span class="pill lv' + x.level.charAt(1) + '">' + x.level + '</span></td>' +
-      '<td>' + x.tier + '（' + x.um + ' μm）</td>' +
-      '<td>' + x.angle + '°</td>' +
+      '<td>' + x.tier + '</td>' +
       '</tr>';
   }
   body.innerHTML = html;
@@ -1105,27 +1146,22 @@ function renderStorageHint() {
   el.textContent = HAS_STORAGE ? '（记录已自动保存在本机）' : '（当前环境不支持本地保存，记录仅在本次会话有效）';
 }
 
-/* ---------- 记录保存 ---------- */
 function saveRecord() {
-  if (!state.last) { window.alert('请先填写有效参数'); return; }
-  var r = state.last;
+  var s = state.last;
+  if (!s) { window.alert('请先填写完整的温度、湿度与风速'); return; }
+  var r = s.r;
   var rec = {
     time: nowText(),
     site: $('site').value.trim() || '未填写',
     platform: $('platform').value,
     drug: r.drugKey,
-    wind: r.wind,
-    gamma: r.gamma,
+    T: s.T, RH: s.RH, tw: s.tw, dt: s.dt, wind: s.v,
     level: r.level,
-    tier: r.tier,
-    um: r.tierUm,
-    angle: r.angle,
-    flow: r.flow,
-    pressure: r.pressure,
-    bore: r.bore,
-    verdict: r.banned ? '禁止高空喷洒' : r.levelLabel,
-    thWeak: currentThreshold().weak,
-    thStrong: currentThreshold().strong
+    tier: r.tier, um: r.tierUm, angle: r.angle, flow: r.flow,
+    pressure: r.pressure, bore: r.bore,
+    verdict: r.banned ? '禁止作业' : r.levelLabel,
+    invRisk: inversionRisk(s.v, s.RH, s.hour),
+    src: state.src === 'model' ? '气象服务预填' : '现场实测'
   };
   state.records.unshift(rec);
   if (state.records.length > 500) state.records.length = 500;
@@ -1133,18 +1169,19 @@ function saveRecord() {
   renderHistory();
 }
 
-/* ---------- 导出 CSV ---------- */
 function exportCsv() {
   if (state.records.length === 0) { window.alert('暂无记录可导出'); return; }
-  var head = ['时间', '地点', '平台', '药型', '风速(m/s)', 'Γ(℃/m)', '等级', '判定',
-              '粒径档位', '粒径(μm)', '抛射角(°)', '流量(%)', '压力(MPa)', '通径(mm)'];
+  var head = ['时间', '地点', '平台', '药型', '气温T(℃)', '相对湿度(%)', '湿球温度(℃)',
+              'ΔT(℃)', '风速(m/s)', '等级', '判定', '粒径档', '粒径(μm)', '射角(°)',
+              '流量(%)', '压力(MPa)', '通径(mm)', '逆温风险提示', '气象数据来源'];
   var lines = [head.join(',')];
   for (var i = 0; i < state.records.length; i++) {
     var x = state.records[i];
     lines.push([
-      x.time, x.site, x.platform, x.drug, fmt(x.wind, 1), fmt(x.gamma, 4),
-      x.level, x.verdict, x.tier, x.um, x.angle, x.flow,
-      fmt(x.pressure, 2), fmt(x.bore, 2)
+      x.time, x.site, x.platform, x.drug, fmt(x.T, 1), fmt(x.RH, 0), fmt(x.tw, 2),
+      fmt(x.dt, 2), fmt(x.wind, 1), x.level, x.verdict, x.tier, x.um, x.angle,
+      x.flow, fmt(x.pressure, 2), fmt(x.bore, 2), x.invRisk ? '有' : '无',
+      x.src || '现场实测'
     ].map(function (v) {
       v = String(v);
       return /[,"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
@@ -1154,15 +1191,10 @@ function exportCsv() {
                '\ufeff' + lines.join('\r\n'), 'text/csv;charset=utf-8');
 }
 
-/* ---------- 备份与恢复 ---------- */
 function backupData() {
   var payload = {
-    app: '慧愈青峦决策系统',
-    version: CONFIG.version,
-    exportedAt: nowText(),
-    records: state.records,
-    thresholds: state.thresholds,
-    calibration: state.calibration
+    app: '慧愈青峦决策系统', version: CONFIG.version, exportedAt: nowText(),
+    records: state.records
   };
   downloadFile('慧愈青峦_数据备份_' + todayValue() + '.json',
                JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
@@ -1170,31 +1202,13 @@ function backupData() {
 
 function restoreData(text) {
   var data;
-  try {
-    data = JSON.parse(text);
-  } catch (e) {
-    return { ok: false, message: '文件不是有效的 JSON，请确认选择的是本系统导出的备份文件。' };
-  }
-  if (!data || typeof data !== 'object') {
-    return { ok: false, message: '备份文件内容为空或格式不正确。' };
-  }
-  if (!Array.isArray(data.records)) {
-    return { ok: false, message: '备份文件中没有找到作业记录（records 字段缺失）。' };
-  }
+  try { data = JSON.parse(text); }
+  catch (e) { return { ok: false, message: '文件不是有效的 JSON，请确认选择的是本系统导出的备份文件。' }; }
+  if (!data || typeof data !== 'object') return { ok: false, message: '备份文件内容为空或格式不正确。' };
+  if (!Array.isArray(data.records)) return { ok: false, message: '备份文件中没有找到作业记录（records 字段缺失）。' };
   state.records = data.records;
-  if (data.thresholds && typeof data.thresholds.weak === 'number' &&
-      typeof data.thresholds.strong === 'number') {
-    state.thresholds = { weak: data.thresholds.weak, strong: data.thresholds.strong };
-    storeSave(STORE_KEY.threshold, state.thresholds);
-  }
-  if (data.calibration && typeof data.calibration === 'object') {
-    state.calibration = data.calibration;
-    storeSave(STORE_KEY.calibration, state.calibration);
-  }
   storeSave(STORE_KEY.records, state.records);
   renderHistory();
-  render();
-  renderCalibCurrent();
   return { ok: true, message: '已恢复 ' + state.records.length + ' 条记录。' };
 }
 
@@ -1203,13 +1217,10 @@ function downloadFile(filename, content, mime) {
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
 }
 
-/* ---------- 清空 ---------- */
 function clearHistory() {
   if (state.records.length === 0) return;
   if (!window.confirm('确定清空全部历史记录？此操作不可撤销，建议先「备份数据」。')) return;
@@ -1218,23 +1229,28 @@ function clearHistory() {
   renderHistory();
 }
 
-/* ---------- 打印作业单 ---------- */
 function fillSheet() {
-  var r = state.last;
-  if (!r) return;
-  var t = currentThreshold();
+  var s = state.last;
+  if (!s) return;
+  var r = s.r;
   $('sSite').textContent = $('site').value.trim() || '—';
   $('sDate').textContent = $('date').value || todayValue();
   $('sPlatform').textContent = $('platform').value;
   $('sDrug').textContent = r.drugKey;
-  $('sWind').textContent = fmt(r.wind, 1);
-  $('sTUp').textContent = fmt(num($('tUp'), 0), 2);
-  $('sTDown').textContent = fmt(num($('tDown'), 0), 2);
-  $('sDz').textContent = fmt(num($('dz'), 1.8), 2);
-  $('sGamma').textContent = fmt(r.gamma, 4);
-  $('sThresh').textContent = '弱 ' + fmt(t.weak, 4) + ' / 强 ' + fmt(t.strong, 4);
+  $('sTemp').textContent = fmt(s.T, 1);
+  $('sRh').textContent = fmt(s.RH, 0);
+  $('sTw').textContent = fmt(s.tw, 2);
+  $('sDt').textContent = fmt(s.dt, 2);
+  $('sWind').textContent = fmt(s.v, 1);
   $('sLevel').textContent = r.level + '（' + r.levelDesc + '）';
-  $('sVerdict').textContent = r.banned ? '禁止高空喷洒' : r.levelLabel;
+  $('sVerdict').textContent = r.banned ? '禁止作业' : r.levelLabel;
+  if ($('sSrc')) {
+    if (state.src === 'model' && state.wxMeta) {
+      $('sSrc').textContent = '气象服务预填（' + (state.wxMeta.time || '') + '，模型值，非实测）';
+    } else {
+      $('sSrc').textContent = '现场实测';
+    }
+  }
   $('sSizeTier').textContent = r.tier + ' / 3';
   $('sSize').textContent = r.tierName;
   $('sBore').textContent = fmt(r.bore, 2) + ' mm';
@@ -1244,157 +1260,6 @@ function fillSheet() {
   $('sNow').textContent = nowText();
 }
 
-/* ---------- 标定视图渲染 ---------- */
-function renderCalibCurrent() {
-  var t = currentThreshold();
-  if ($('curWeak')) $('curWeak').textContent = fmt(t.weak, 4);
-  if ($('curStrong')) $('curStrong').textContent = fmt(t.strong, 4);
-  if ($('curSource')) {
-    if (state.calibration && state.calibration.applied) {
-      $('curSource').textContent = state.calibration.date;
-      $('curSource').nextElementSibling.textContent = '样本 ' + state.calibration.n + ' 条';
-    } else {
-      $('curSource').textContent = '默认值';
-      $('curSource').nextElementSibling.textContent = '未标定';
-    }
-  }
-}
-
-function runCalibFromInput() {
-  var text = $('calibInput').value;
-  if (!text.trim()) {
-    window.alert('请先粘贴观测数据，或点击「载入演示数据」查看示例。');
-    return;
-  }
-
-  var parsed = parseObservations(text);
-  if (parsed.samples.length === 0) {
-    window.alert('没有解析到有效数据。请检查格式：每行至少包含 上点温度、下点温度、基线、风速 四列，用逗号或制表符分隔。跳过 ' + parsed.skipped + ' 行。');
-    return;
-  }
-
-  // 触发一次计算，使 suggestWeak/suggestStrong 记录到标定结果中
-  var cal = runCalibration(parsed.samples);
-  state.calib = cal;
-  renderCalibResult(cal, parsed);
-}
-
-function renderCalibResult(cal, parsed) {
-  var card = $('calibResultCard');
-  card.style.display = 'block';
-
-  // 警告
-  var warnHtml = '';
-  if (cal.warnings && cal.warnings.length) {
-    warnHtml = '<div class="warn-box">' +
-      cal.warnings.map(function (w) { return '· ' + escapeHtml(w); }).join('<br>') + '</div>';
-  } else {
-    warnHtml = '<div class="ok-box">数据质量良好：共解析 ' + cal.n + ' 条观测，其中参照组 ' +
-      cal.refCount + ' 条、可能逆温组 ' + cal.candCount + ' 条。</div>';
-  }
-  $('calibWarn').innerHTML = warnHtml;
-
-  // 统计卡
-  var stats = [
-    { k: '有效样本', v: cal.n, u: '条' },
-    { k: '参照组', v: cal.refCount, u: '风速≥3' },
-    { k: '可能逆温组', v: cal.candCount, u: '风速<2' },
-    { k: '噪声本底', v: fmt(cal.noise, 4), u: '℃/m' },
-    { k: '建议 θ₁', v: fmt(cal.suggestWeak, 4), u: '℃/m' },
-    { k: '建议 θ₂', v: fmt(cal.suggestStrong, 4), u: '℃/m' }
-  ];
-  var statHtml = '';
-  for (var i = 0; i < stats.length; i++) {
-    statHtml += '<div class="stat"><div class="sk">' + stats[i].k + '</div>' +
-      '<div class="sv">' + stats[i].v + '</div><div class="su">' + stats[i].u + '</div></div>';
-  }
-  $('calibStats').innerHTML = statHtml;
-
-  // 直方图
-  var t = currentThreshold();
-  var marks = [
-    { value: cal.suggestWeak, label: '建议θ₁', color: '#2e7d5b' },
-    { value: cal.suggestStrong, label: '建议θ₂', color: '#a32020' },
-    { value: t.weak, label: '当前θ₁', color: '#8a6508' },
-    { value: t.strong, label: '当前θ₂', color: '#8c1a1a' }
-  ];
-  var chartHtml = buildHistogramSVG(cal.gammas, marks);
-  $('calibChartWrap').innerHTML =
-    '<div class="hint" style="margin-top:4px;">Γ 分布直方图（虚线为阈值位置，绿色为建议值，红色为当前值）</div>' +
-    chartHtml +
-    '<div style="font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin-top:6px;">' +
-    escapeHtml(cal.reason) + '</div>';
-
-  // 差异对比
-  var diffHtml = `
-    <div class="diff-row">
-      <span class="dk">弱逆温阈值 θ₁</span>
-      <span><span class="dv">${fmt(t.weak, 4)}</span><span class="arrow">→</span><span class="dv" style="color:#2e7d5b;">${fmt(cal.suggestWeak, 4)}</span></span>
-    </div>
-    <div class="diff-row">
-      <span class="dk">强逆温阈值 θ₂</span>
-      <span><span class="dv">${fmt(t.strong, 4)}</span><span class="arrow">→</span><span class="dv" style="color:#2e7d5b;">${fmt(cal.suggestStrong, 4)}</span></span>
-    </div>`;
-  $('calibDiff').innerHTML = diffHtml + '<div class="hint" style="margin-top:6px;">跳过的行：' + parsed.skipped + ' 条（表头或格式不符）</div>';
-
-  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function applyThreshold() {
-  var cal = state.calib;
-  if (!cal || !cal.ok) return;
-  state.thresholds = { weak: cal.suggestWeak, strong: cal.suggestStrong };
-  state.calibration = {
-    applied: true,
-    date: todayValue(),
-    n: cal.n,
-    refCount: cal.refCount,
-    candCount: cal.candCount,
-    noise: cal.noise,
-    weak: cal.suggestWeak,
-    strong: cal.suggestStrong
-  };
-  storeSave(STORE_KEY.threshold, state.thresholds);
-  storeSave(STORE_KEY.calibration, state.calibration);
-  renderCalibCurrent();
-  render();
-  renderThresholdInfo();
-  window.alert('已应用新阈值：弱 ' + fmt(cal.suggestWeak, 4) + ' / 强 ' + fmt(cal.suggestStrong, 4) + ' ℃/m。\n作业规划页的判定结果已同步更新。');
-}
-
-function resetThreshold() {
-  if (!window.confirm('恢复为默认阈值（弱 0.025 / 强 0.080）？当前标定结果将被清除。')) return;
-  state.thresholds = { weak: CONFIG.defaultThreshold.weak, strong: CONFIG.defaultThreshold.strong };
-  state.calibration = null;
-  storeSave(STORE_KEY.threshold, state.thresholds);
-  storeRemove(STORE_KEY.calibration);
-  renderCalibCurrent();
-  render();
-  renderThresholdInfo();
-}
-
-/* ---------- 演示数据 ---------- */
-function demoData() {
-  var rows = ['上点温度,下点温度,基线,风速'];
-  // 参照组：风速 3~5，Γ 接近 0 或略负
-  var seed = 7;
-  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-  var i, t;
-  for (i = 0; i < 40; i++) {
-    var g = -0.006 + rnd() * 0.012;           // -0.006 ~ +0.006
-    t = 23.0 + rnd() * 2;
-    rows.push((t + g * 1.8).toFixed(2) + ',' + t.toFixed(2) + ',1.8,' + (3 + rnd() * 2).toFixed(1));
-  }
-  // 可能逆温组：风速 0.2~1.8，Γ 从 0.005 到 0.12
-  for (i = 0; i < 40; i++) {
-    var g2 = 0.004 + rnd() * 0.100;
-    var t2 = 18.0 + rnd() * 3;
-    rows.push((t2 + g2 * 1.8).toFixed(2) + ',' + t2.toFixed(2) + ',1.8,' + (0.2 + rnd() * 1.6).toFixed(1));
-  }
-  $('calibInput').value = rows.join('\n');
-}
-
-/* ---------- 视图切换 ---------- */
 function switchView(name) {
   var tabs = document.querySelectorAll('.tab');
   for (var i = 0; i < tabs.length; i++) {
@@ -1404,18 +1269,49 @@ function switchView(name) {
   for (var j = 0; j < views.length; j++) {
     views[j].classList.toggle('active', views[j].id === 'view-' + name);
   }
-  if (name === 'calib') renderCalibCurrent();
+  if (name === 'chart') {
+    var T = num($('temp'), null), RH = num($('rh'), null);
+    renderChart(T, RH);
+  }
 }
 
-/* ---------- 事件绑定 ---------- */
 function bindEvents() {
-  var inputs = ['site', 'date', 'platform', 'wind', 'tUp', 'tDown', 'dz'];
+  var inputs = ['site', 'date', 'platform', 'temp', 'rh', 'wind', 'hour'];
   for (var i = 0; i < inputs.length; i++) {
     var el = $(inputs[i]);
     if (!el) continue;
     el.addEventListener('input', render);
     el.addEventListener('change', render);
   }
+  ['temp', 'rh', 'wind'].forEach(function (id) {
+    var e2 = $(id);
+    if (e2) e2.addEventListener('input', markManual);
+  });
+
+  var citySel = $('cityPick');
+  if (citySel) {
+    citySel.addEventListener('change', function () {
+      var v = this.value;
+      if (!v) return;
+      var p = v.split(',');
+      $('lat').value = p[0];
+      $('lon').value = p[1];
+    });
+  }
+  var btnFetch = $('btnFetch');
+  if (btnFetch) {
+    btnFetch.addEventListener('click', function () {
+      var la = parseFloat($('lat').value);
+      var lo = parseFloat($('lon').value);
+      if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) {
+        setWxStatus('请先选择城市，或填写有效的纬度（−90~90）与经度（−180~180）。', 'err');
+        return;
+      }
+      fetchWeather(la, lo);
+    });
+  }
+  var btnGeo = $('btnGeo');
+  if (btnGeo) btnGeo.addEventListener('click', useGeolocation);
 
   var cards = $('drugGrid').getElementsByClassName('drug');
   for (var k = 0; k < cards.length; k++) {
@@ -1427,20 +1323,15 @@ function bindEvents() {
     });
   }
 
-  // 标签页
   var tabs = document.querySelectorAll('.tab');
   for (var t = 0; t < tabs.length; t++) {
-    tabs[t].addEventListener('click', function () {
-      switchView(this.getAttribute('data-view'));
-    });
+    tabs[t].addEventListener('click', function () { switchView(this.getAttribute('data-view')); });
   }
 
-  // 作业规划操作
   $('btnSave').addEventListener('click', saveRecord);
   $('btnPrint').addEventListener('click', function () {
-    if (!state.last) { window.alert('请先填写有效参数'); return; }
-    fillSheet();
-    window.print();
+    if (!state.last) { window.alert('请先填写完整的温度、湿度与风速'); return; }
+    fillSheet(); window.print();
   });
   $('btnCsv').addEventListener('click', exportCsv);
   $('btnBackup').addEventListener('click', backupData);
@@ -1457,56 +1348,23 @@ function bindEvents() {
     reader.readAsText(f, 'utf-8');
   });
   $('btnClear').addEventListener('click', clearHistory);
-
-  // 标定视图
-  $('btnCalibRun').addEventListener('click', runCalibFromInput);
-  $('btnCalibDemo').addEventListener('click', function () {
-    demoData();
-    runCalibFromInput();
-  });
-  $('btnCalibClear').addEventListener('click', function () {
-    $('calibInput').value = '';
-    $('calibResultCard').style.display = 'none';
-    state.calib = null;
-  });
-  $('calibFile').addEventListener('change', function (e) {
-    var f = e.target.files && e.target.files[0];
-    if (!f) return;
-    var reader = new FileReader();
-    reader.onload = function (ev) {
-      $('calibInput').value = String(ev.target.result);
-      runCalibFromInput();
-    };
-    reader.readAsText(f, 'utf-8');
-  });
-  $('btnApplyThresh').addEventListener('click', applyThreshold);
-  $('btnKeepThresh').addEventListener('click', function () {
-    window.alert('已保持当前阈值。标定结果未应用，但可再次点击「应用建议阈值」。');
-  });
-  $('btnResetThresh').addEventListener('click', resetThreshold);
 }
 
-/* ---------- 初始化 ---------- */
 function init() {
   $('date').value = todayValue();
+  var hr = new Date().getHours();
+  if (hr >= 0 && hr <= 23) $('hour').value = hr;
 
-  // 恢复本地存储
-  var savedRecords = storeLoad(STORE_KEY.records, null);
-  if (Array.isArray(savedRecords)) state.records = savedRecords;
+  buildCityOptions();
+  renderSrcTag();
 
-  var savedThresh = storeLoad(STORE_KEY.threshold, null);
-  if (savedThresh && typeof savedThresh.weak === 'number' && typeof savedThresh.strong === 'number') {
-    state.thresholds = { weak: savedThresh.weak, strong: savedThresh.strong };
-  }
-
-  var savedCal = storeLoad(STORE_KEY.calibration, null);
-  if (savedCal && typeof savedCal === 'object') state.calibration = savedCal;
+  var saved = storeLoad(STORE_KEY.records, null);
+  if (Array.isArray(saved)) state.records = saved;
 
   bindEvents();
   render();
   renderHistory();
   renderStorageHint();
-  renderCalibCurrent();
 }
 
 document.addEventListener('DOMContentLoaded', init);
